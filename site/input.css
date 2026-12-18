@@ -22,7 +22,6 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100vh;
-  min-height: 100dvh;
   background: linear-gradient(#fcfaf5 0%, #fcfaf5dd 14%, #fcfaf53b 65%, #fcfaf510),
     url(assets/mountains.webp) 56% bottom / cover no-repeat;
 }
