@@ -77,6 +77,12 @@ them and the website samples from the pinned graphics file.
 Read the [implementation spec](docs/spec.md) before changing lessons, date
 selection, targets or release settings.
 
+## License
+
+The application code is licensed under the [Elastic License 2.0](LICENSE).
+Bundled content such as the stroke outlines and the artwork keeps its own
+terms. [NOTICE.md](NOTICE.md) lists each source, its changes and its terms.
+
 [source]: https://github.com/skishore/makemeahanzi
 [apl]: ios/App/ARPHICPL.TXT
 [issues]: https://github.com/veeso-dev/meiri-hanzi/issues
