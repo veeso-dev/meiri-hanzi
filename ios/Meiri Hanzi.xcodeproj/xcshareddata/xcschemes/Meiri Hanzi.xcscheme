@@ -51,6 +51,17 @@
                ReferencedContainer = "container:Meiri Hanzi.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "CD2AC0D5B6BC369EEF066349"
+               BuildableName = "MeiriHanziUITests.xctest"
+               BlueprintName = "MeiriHanziUITests"
+               ReferencedContainer = "container:Meiri Hanzi.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

@@ -18,9 +18,10 @@ terms shown here, and the Elastic License 2.0 does not change them.
 - Terms: Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable
   under the [Arphic Public License][apl], included unmodified in the app
   and on the website.
-- Changes: Meiri Hanzi selected the lesson characters, removed medians and
-  indexed the outlines by character. Each modified file carries a dated
-  description of these changes.
+- Changes: Meiri Hanzi selected the lesson characters and indexed the data by
+  character. The app retains both outlines and medians; only the website
+  samples omit medians. Each modified file carries a dated description of
+  these changes.
 
 ### Lesson readings and meanings
 

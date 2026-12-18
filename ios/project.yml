@@ -61,10 +61,24 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: Meiri Hanzi
+  MeiriHanziUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+      - path: App/strokes.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.veeso.meirihanzi.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        LM_SKIP_METADATA_EXTRACTION: YES
+    dependencies:
+      - target: Meiri Hanzi
 schemes:
   Meiri Hanzi:
     build:
       targets:
         Meiri Hanzi: all
     test:
-      targets: [MeiriHanziTests]
+      targets: [MeiriHanziTests, MeiriHanziUITests]

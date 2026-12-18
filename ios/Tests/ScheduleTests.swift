@@ -12,16 +12,17 @@ struct ScheduleTests {
         #expect(Set(lessons.map(\.character)).count == lessons.count)
         let book = try #require(StrokeBook.shared)
         #expect(Set(book.strokes.keys) == Set(lessons.map(\.character)))
+        #expect(Set(book.medians.keys) == Set(lessons.map(\.character)))
         for lesson in lessons {
             #expect(lesson.character.count == 1)
             #expect(!lesson.pinyin.isEmpty)
             #expect(lesson.meanings.count == 2)
             #expect(lesson.meanings.allSatisfy { !$0.isEmpty })
-            let paths = book.paths(for: lesson.character)
-            #expect(!paths.isEmpty)
-            #expect(paths.count == book.strokes[lesson.character]?.count)
+            let strokes = book.strokes(for: lesson.character)
+            #expect(!strokes.isEmpty)
+            #expect(strokes.count == book.strokes[lesson.character]?.count)
         }
-        #expect(book.paths(for: "想").count == 13)
+        #expect(book.strokes(for: "想").count == 13)
         #expect(Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT") != nil)
     }
 
