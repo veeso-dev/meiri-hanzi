@@ -89,65 +89,19 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     func testReduceMotionSuppressesAutoplayAndReplaysInSteps() throws {
-        try configureReduceMotion(enabled: true)
-
         for fromHistory in [false, true] {
             try assertReplayInk(fromHistory: fromHistory, discrete: true)
         }
     }
 
     @MainActor
-    private func configureReduceMotion(enabled: Bool) throws {
-        let setting = openReduceMotionSetting()
-        let original = try XCTUnwrap(setting.value as? String)
-        XCTAssertTrue(original == "0" || original == "1")
-        let wasEnabled = original == "1"
-        guard wasEnabled != enabled else { return }
-        addTeardownBlock { @MainActor in
-            self.setReduceMotion(self.openReduceMotionSetting(), enabled: wasEnabled)
-        }
-        setReduceMotion(setting, enabled: enabled)
-    }
-
-    @MainActor
-    private func openReduceMotionSetting() -> XCUIElement {
-        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        settings.launch()
-        let reduceMotion = settings.switches["Reduce Motion"]
-        if !reduceMotion.exists {
-            let accessibility = settings.cells.containing(.staticText, identifier: "Accessibility").firstMatch
-            if accessibility.exists { accessibility.tap() }
-            settings.cells.containing(.staticText, identifier: "Motion").firstMatch.tap()
-        }
-        XCTAssertTrue(reduceMotion.waitForExistence(timeout: 5))
-        return reduceMotion
-    }
-
-    @MainActor
-    private func setReduceMotion(_ setting: XCUIElement, enabled: Bool) {
-        let value = enabled ? "1" : "0"
-        if setting.value as? String != value {
-            // Settings exposes the entire row as the switch. Tap its trailing control.
-            setting.coordinate(withNormalizedOffset: CGVector(dx: 0.87, dy: 0.5)).tap()
-        }
-        let updated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: setting)
-        XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 5), .completed)
-    }
-
-    @MainActor
-    private func makeApp(disableReduceMotion: Bool = true) -> XCUIApplication {
+    private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil, reduceMotion: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
-        if disableReduceMotion { app.launchEnvironment["UITEST_DISABLE_REDUCE_MOTION"] = "1" }
-        return app
-    }
-
-    @MainActor
-    private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil, disableReduceMotion: Bool = true) -> XCUIApplication {
-        let app = makeApp(disableReduceMotion: disableReduceMotion)
         if let speed { app.launchArguments += ["-strokeSpeed", speed] }
         if let autoplay { app.launchArguments += ["-strokeAutoPlay", autoplay ? "YES" : "NO"] }
         app.launchEnvironment["UITEST_APPEARANCE"] = appearance
         app.launchEnvironment["UITEST_STROKE_CLOCK_STEP"] = clockStep.map { String($0) }
+        app.launchEnvironment["UITEST_REDUCE_MOTION"] = reduceMotion ? "1" : "0"
         if let lessonDate {
             let calendar = Calendar(identifier: .gregorian)
             let lesson = calendar.date(from: lessonDate)!
@@ -189,7 +143,7 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func runStrokePreferenceSetup(_ action: String) {
-        let app = makeApp()
+        let app = XCUIApplication()
         app.launchEnvironment["UITEST_STROKE_PREFERENCES"] = action
         app.launch()
         app.terminate()
@@ -237,7 +191,7 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func assertReplayInk(fromHistory: Bool, discrete: Bool) throws {
-        let app = launchLesson(fromHistory: fromHistory, autoplay: discrete, lessonDate: Self.directionalLesson, clockStep: Self.drawingClockStep, disableReduceMotion: !discrete)
+        let app = launchLesson(fromHistory: fromHistory, autoplay: discrete, lessonDate: Self.directionalLesson, clockStep: Self.drawingClockStep, reduceMotion: discrete)
         defer { app.terminate() }
         let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
         let replay = app.buttons["Replay stroke order"]

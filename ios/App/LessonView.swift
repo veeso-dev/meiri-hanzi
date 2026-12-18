@@ -57,15 +57,18 @@ private struct StrokePlayer: View {
         private static let testClockStep = ProcessInfo.processInfo.environment["UITEST_STROKE_CLOCK_STEP"]
             .flatMap(Double.init)
             .flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
-        private static let testDisablesReduceMotion = ProcessInfo.processInfo.environment["UITEST_DISABLE_REDUCE_MOTION"] == "1"
+        private static let testReduceMotion = ProcessInfo.processInfo.environment["UITEST_REDUCE_MOTION"]
+            .flatMap(Int.init)
+            .map { $0 == 1 }
     #endif
 
     /// Apply the same launch override to the initial UIKit value and to live SwiftUI updates.
     private static func effectiveReduceMotion(_ systemValue: Bool) -> Bool {
         #if DEBUG
-            if testDisablesReduceMotion { return false }
+            return testReduceMotion ?? systemValue
+        #else
+            return systemValue
         #endif
-        return systemValue
     }
 
     init(character: String) {
