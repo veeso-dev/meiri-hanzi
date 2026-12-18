@@ -1,0 +1,962 @@
+[
+  {
+    "character": "想",
+    "pinyin": "xiǎng",
+    "meanings": [
+      "think",
+      "want to"
+    ]
+  },
+  {
+    "character": "山",
+    "pinyin": "shān",
+    "meanings": [
+      "mountain",
+      "hill"
+    ]
+  },
+  {
+    "character": "写",
+    "pinyin": "xiě",
+    "meanings": [
+      "write",
+      "compose"
+    ]
+  },
+  {
+    "character": "月",
+    "pinyin": "yuè",
+    "meanings": [
+      "moon",
+      "month"
+    ]
+  },
+  {
+    "character": "走",
+    "pinyin": "zǒu",
+    "meanings": [
+      "walk",
+      "leave"
+    ]
+  },
+  {
+    "character": "茶",
+    "pinyin": "chá",
+    "meanings": [
+      "tea",
+      "tea plant"
+    ]
+  },
+  {
+    "character": "明",
+    "pinyin": "míng",
+    "meanings": [
+      "bright",
+      "clear"
+    ]
+  },
+  {
+    "character": "心",
+    "pinyin": "xīn",
+    "meanings": [
+      "heart",
+      "mind"
+    ]
+  },
+  {
+    "character": "雨",
+    "pinyin": "yǔ",
+    "meanings": [
+      "rain",
+      "rainfall"
+    ]
+  },
+  {
+    "character": "看",
+    "pinyin": "kàn",
+    "meanings": [
+      "look",
+      "watch"
+    ]
+  },
+  {
+    "character": "家",
+    "pinyin": "jiā",
+    "meanings": [
+      "home",
+      "family"
+    ]
+  },
+  {
+    "character": "水",
+    "pinyin": "shuǐ",
+    "meanings": [
+      "water",
+      "liquid"
+    ]
+  },
+  {
+    "character": "吃",
+    "pinyin": "chī",
+    "meanings": [
+      "eat",
+      "consume"
+    ]
+  },
+  {
+    "character": "天",
+    "pinyin": "tiān",
+    "meanings": [
+      "sky",
+      "day"
+    ]
+  },
+  {
+    "character": "书",
+    "pinyin": "shū",
+    "meanings": [
+      "book",
+      "letter"
+    ]
+  },
+  {
+    "character": "爱",
+    "pinyin": "ài",
+    "meanings": [
+      "love",
+      "like"
+    ]
+  },
+  {
+    "character": "早",
+    "pinyin": "zǎo",
+    "meanings": [
+      "early",
+      "morning"
+    ]
+  },
+  {
+    "character": "风",
+    "pinyin": "fēng",
+    "meanings": [
+      "wind",
+      "style"
+    ]
+  },
+  {
+    "character": "笑",
+    "pinyin": "xiào",
+    "meanings": [
+      "smile",
+      "laugh"
+    ]
+  },
+  {
+    "character": "人",
+    "pinyin": "rén",
+    "meanings": [
+      "person",
+      "people"
+    ]
+  },
+  {
+    "character": "学",
+    "pinyin": "xué",
+    "meanings": [
+      "learn",
+      "study"
+    ]
+  },
+  {
+    "character": "花",
+    "pinyin": "huā",
+    "meanings": [
+      "flower",
+      "spend"
+    ]
+  },
+  {
+    "character": "口",
+    "pinyin": "kǒu",
+    "meanings": [
+      "mouth",
+      "opening"
+    ]
+  },
+  {
+    "character": "火",
+    "pinyin": "huǒ",
+    "meanings": [
+      "fire",
+      "anger"
+    ]
+  },
+  {
+    "character": "听",
+    "pinyin": "tīng",
+    "meanings": [
+      "listen",
+      "hear"
+    ]
+  },
+  {
+    "character": "年",
+    "pinyin": "nián",
+    "meanings": [
+      "year",
+      "age"
+    ]
+  },
+  {
+    "character": "高",
+    "pinyin": "gāo",
+    "meanings": [
+      "tall",
+      "high"
+    ]
+  },
+  {
+    "character": "梦",
+    "pinyin": "mèng",
+    "meanings": [
+      "dream",
+      "wish"
+    ]
+  },
+  {
+    "character": "木",
+    "pinyin": "mù",
+    "meanings": [
+      "wood",
+      "tree"
+    ]
+  },
+  {
+    "character": "问",
+    "pinyin": "wèn",
+    "meanings": [
+      "ask",
+      "inquire"
+    ]
+  },
+  {
+    "character": "白",
+    "pinyin": "bái",
+    "meanings": [
+      "white",
+      "blank"
+    ]
+  },
+  {
+    "character": "友",
+    "pinyin": "yǒu",
+    "meanings": [
+      "friend",
+      "ally"
+    ]
+  },
+  {
+    "character": "上",
+    "pinyin": "shàng",
+    "meanings": [
+      "up",
+      "above"
+    ]
+  },
+  {
+    "character": "星",
+    "pinyin": "xīng",
+    "meanings": [
+      "star",
+      "planet"
+    ]
+  },
+  {
+    "character": "坐",
+    "pinyin": "zuò",
+    "meanings": [
+      "sit",
+      "ride"
+    ]
+  },
+  {
+    "character": "鱼",
+    "pinyin": "yú",
+    "meanings": [
+      "fish",
+      "fish meat"
+    ]
+  },
+  {
+    "character": "大",
+    "pinyin": "dà",
+    "meanings": [
+      "big",
+      "great"
+    ]
+  },
+  {
+    "character": "路",
+    "pinyin": "lù",
+    "meanings": [
+      "road",
+      "way"
+    ]
+  },
+  {
+    "character": "读",
+    "pinyin": "dú",
+    "meanings": [
+      "read",
+      "study"
+    ]
+  },
+  {
+    "character": "夜",
+    "pinyin": "yè",
+    "meanings": [
+      "night",
+      "evening"
+    ]
+  },
+  {
+    "character": "金",
+    "pinyin": "jīn",
+    "meanings": [
+      "gold",
+      "metal"
+    ]
+  },
+  {
+    "character": "开",
+    "pinyin": "kāi",
+    "meanings": [
+      "open",
+      "start"
+    ]
+  },
+  {
+    "character": "南",
+    "pinyin": "nán",
+    "meanings": [
+      "south",
+      "southern"
+    ]
+  },
+  {
+    "character": "字",
+    "pinyin": "zì",
+    "meanings": [
+      "character",
+      "word"
+    ]
+  },
+  {
+    "character": "小",
+    "pinyin": "xiǎo",
+    "meanings": [
+      "small",
+      "young"
+    ]
+  },
+  {
+    "character": "飞",
+    "pinyin": "fēi",
+    "meanings": [
+      "fly",
+      "soar"
+    ]
+  },
+  {
+    "character": "云",
+    "pinyin": "yún",
+    "meanings": [
+      "cloud",
+      "say"
+    ]
+  },
+  {
+    "character": "好",
+    "pinyin": "hǎo",
+    "meanings": [
+      "good",
+      "well"
+    ]
+  },
+  {
+    "character": "气",
+    "pinyin": "qì",
+    "meanings": [
+      "air",
+      "breath"
+    ]
+  },
+  {
+    "character": "说",
+    "pinyin": "shuō",
+    "meanings": [
+      "speak",
+      "say"
+    ]
+  },
+  {
+    "character": "门",
+    "pinyin": "mén",
+    "meanings": [
+      "door",
+      "gate"
+    ]
+  },
+  {
+    "character": "红",
+    "pinyin": "hóng",
+    "meanings": [
+      "red",
+      "popular"
+    ]
+  },
+  {
+    "character": "春",
+    "pinyin": "chūn",
+    "meanings": [
+      "spring",
+      "youth"
+    ]
+  },
+  {
+    "character": "手",
+    "pinyin": "shǒu",
+    "meanings": [
+      "hand",
+      "skill"
+    ]
+  },
+  {
+    "character": "买",
+    "pinyin": "mǎi",
+    "meanings": [
+      "buy",
+      "purchase"
+    ]
+  },
+  {
+    "character": "安",
+    "pinyin": "ān",
+    "meanings": [
+      "safe",
+      "peaceful"
+    ]
+  },
+  {
+    "character": "生",
+    "pinyin": "shēng",
+    "meanings": [
+      "life",
+      "raw"
+    ]
+  },
+  {
+    "character": "光",
+    "pinyin": "guāng",
+    "meanings": [
+      "light",
+      "shine"
+    ]
+  },
+  {
+    "character": "回",
+    "pinyin": "huí",
+    "meanings": [
+      "return",
+      "reply"
+    ]
+  },
+  {
+    "character": "新",
+    "pinyin": "xīn",
+    "meanings": [
+      "new",
+      "fresh"
+    ]
+  },
+  {
+    "character": "日",
+    "pinyin": "rì",
+    "meanings": [
+      "sun",
+      "day"
+    ]
+  },
+  {
+    "character": "进",
+    "pinyin": "jìn",
+    "meanings": [
+      "enter",
+      "advance"
+    ]
+  },
+  {
+    "character": "马",
+    "pinyin": "mǎ",
+    "meanings": [
+      "horse",
+      "chess knight"
+    ]
+  },
+  {
+    "character": "晚",
+    "pinyin": "wǎn",
+    "meanings": [
+      "late",
+      "evening"
+    ]
+  },
+  {
+    "character": "海",
+    "pinyin": "hǎi",
+    "meanings": [
+      "sea",
+      "ocean"
+    ]
+  },
+  {
+    "character": "找",
+    "pinyin": "zhǎo",
+    "meanings": [
+      "look for",
+      "seek"
+    ]
+  },
+  {
+    "character": "忙",
+    "pinyin": "máng",
+    "meanings": [
+      "busy",
+      "occupied"
+    ]
+  },
+  {
+    "character": "长",
+    "pinyin": "cháng",
+    "meanings": [
+      "long",
+      "length"
+    ]
+  },
+  {
+    "character": "文",
+    "pinyin": "wén",
+    "meanings": [
+      "writing",
+      "culture"
+    ]
+  },
+  {
+    "character": "下",
+    "pinyin": "xià",
+    "meanings": [
+      "down",
+      "below"
+    ]
+  },
+  {
+    "character": "声",
+    "pinyin": "shēng",
+    "meanings": [
+      "sound",
+      "voice"
+    ]
+  },
+  {
+    "character": "东",
+    "pinyin": "dōng",
+    "meanings": [
+      "east",
+      "eastern"
+    ]
+  },
+  {
+    "character": "饭",
+    "pinyin": "fàn",
+    "meanings": [
+      "cooked rice",
+      "meal"
+    ]
+  },
+  {
+    "character": "来",
+    "pinyin": "lái",
+    "meanings": [
+      "come",
+      "arrive"
+    ]
+  },
+  {
+    "character": "冷",
+    "pinyin": "lěng",
+    "meanings": [
+      "cold",
+      "aloof"
+    ]
+  },
+  {
+    "character": "力",
+    "pinyin": "lì",
+    "meanings": [
+      "strength",
+      "power"
+    ]
+  },
+  {
+    "character": "草",
+    "pinyin": "cǎo",
+    "meanings": [
+      "grass",
+      "draft"
+    ]
+  },
+  {
+    "character": "知",
+    "pinyin": "zhī",
+    "meanings": [
+      "know",
+      "understand"
+    ]
+  },
+  {
+    "character": "点",
+    "pinyin": "diǎn",
+    "meanings": [
+      "dot",
+      "o’clock"
+    ]
+  },
+  {
+    "character": "黄",
+    "pinyin": "huáng",
+    "meanings": [
+      "yellow",
+      "golden"
+    ]
+  },
+  {
+    "character": "出",
+    "pinyin": "chū",
+    "meanings": [
+      "exit",
+      "go out"
+    ]
+  },
+  {
+    "character": "牛",
+    "pinyin": "niú",
+    "meanings": [
+      "cow",
+      "ox"
+    ]
+  },
+  {
+    "character": "正",
+    "pinyin": "zhèng",
+    "meanings": [
+      "upright",
+      "correct"
+    ]
+  },
+  {
+    "character": "北",
+    "pinyin": "běi",
+    "meanings": [
+      "north",
+      "northern"
+    ]
+  },
+  {
+    "character": "带",
+    "pinyin": "dài",
+    "meanings": [
+      "belt",
+      "bring"
+    ]
+  },
+  {
+    "character": "秋",
+    "pinyin": "qiū",
+    "meanings": [
+      "autumn",
+      "harvest"
+    ]
+  },
+  {
+    "character": "才",
+    "pinyin": "cái",
+    "meanings": [
+      "talent",
+      "only"
+    ]
+  },
+  {
+    "character": "狗",
+    "pinyin": "gǒu",
+    "meanings": [
+      "dog",
+      "hound"
+    ]
+  },
+  {
+    "character": "立",
+    "pinyin": "lì",
+    "meanings": [
+      "stand",
+      "establish"
+    ]
+  },
+  {
+    "character": "真",
+    "pinyin": "zhēn",
+    "meanings": [
+      "real",
+      "truly"
+    ]
+  },
+  {
+    "character": "衣",
+    "pinyin": "yī",
+    "meanings": [
+      "clothes",
+      "garment"
+    ]
+  },
+  {
+    "character": "空",
+    "pinyin": "kōng",
+    "meanings": [
+      "empty",
+      "sky"
+    ]
+  },
+  {
+    "character": "给",
+    "pinyin": "gěi",
+    "meanings": [
+      "give",
+      "for"
+    ]
+  },
+  {
+    "character": "快",
+    "pinyin": "kuài",
+    "meanings": [
+      "fast",
+      "soon"
+    ]
+  },
+  {
+    "character": "车",
+    "pinyin": "chē",
+    "meanings": [
+      "vehicle",
+      "car"
+    ]
+  },
+  {
+    "character": "见",
+    "pinyin": "jiàn",
+    "meanings": [
+      "see",
+      "meet"
+    ]
+  },
+  {
+    "character": "名",
+    "pinyin": "míng",
+    "meanings": [
+      "name",
+      "fame"
+    ]
+  },
+  {
+    "character": "雪",
+    "pinyin": "xuě",
+    "meanings": [
+      "snow",
+      "snowfall"
+    ]
+  },
+  {
+    "character": "西",
+    "pinyin": "xī",
+    "meanings": [
+      "west",
+      "western"
+    ]
+  },
+  {
+    "character": "做",
+    "pinyin": "zuò",
+    "meanings": [
+      "do",
+      "make"
+    ]
+  },
+  {
+    "character": "黑",
+    "pinyin": "hēi",
+    "meanings": [
+      "black",
+      "dark"
+    ]
+  },
+  {
+    "character": "村",
+    "pinyin": "cūn",
+    "meanings": [
+      "village",
+      "rural"
+    ]
+  },
+  {
+    "character": "足",
+    "pinyin": "zú",
+    "meanings": [
+      "foot",
+      "enough"
+    ]
+  },
+  {
+    "character": "美",
+    "pinyin": "měi",
+    "meanings": [
+      "beautiful",
+      "fine"
+    ]
+  },
+  {
+    "character": "到",
+    "pinyin": "dào",
+    "meanings": [
+      "arrive",
+      "reach"
+    ]
+  },
+  {
+    "character": "外",
+    "pinyin": "wài",
+    "meanings": [
+      "outside",
+      "foreign"
+    ]
+  },
+  {
+    "character": "热",
+    "pinyin": "rè",
+    "meanings": [
+      "hot",
+      "popular"
+    ]
+  },
+  {
+    "character": "地",
+    "pinyin": "dì",
+    "meanings": [
+      "earth",
+      "ground"
+    ]
+  },
+  {
+    "character": "动",
+    "pinyin": "dòng",
+    "meanings": [
+      "move",
+      "act"
+    ]
+  },
+  {
+    "character": "低",
+    "pinyin": "dī",
+    "meanings": [
+      "low",
+      "lower"
+    ]
+  },
+  {
+    "character": "鸟",
+    "pinyin": "niǎo",
+    "meanings": [
+      "bird",
+      "fowl"
+    ]
+  },
+  {
+    "character": "行",
+    "pinyin": "xíng",
+    "meanings": [
+      "go",
+      "okay"
+    ]
+  },
+  {
+    "character": "城",
+    "pinyin": "chéng",
+    "meanings": [
+      "city",
+      "wall"
+    ]
+  },
+  {
+    "character": "男",
+    "pinyin": "nán",
+    "meanings": [
+      "man",
+      "male"
+    ]
+  },
+  {
+    "character": "道",
+    "pinyin": "dào",
+    "meanings": [
+      "road",
+      "way"
+    ]
+  },
+  {
+    "character": "女",
+    "pinyin": "nǚ",
+    "meanings": [
+      "woman",
+      "female"
+    ]
+  },
+  {
+    "character": "远",
+    "pinyin": "yuǎn",
+    "meanings": [
+      "far",
+      "distant"
+    ]
+  },
+  {
+    "character": "本",
+    "pinyin": "běn",
+    "meanings": [
+      "root",
+      "origin"
+    ]
+  },
+  {
+    "character": "玩",
+    "pinyin": "wán",
+    "meanings": [
+      "play",
+      "have fun"
+    ]
+  },
+  {
+    "character": "冬",
+    "pinyin": "dōng",
+    "meanings": [
+      "winter",
+      "wintertime"
+    ]
+  }
+]

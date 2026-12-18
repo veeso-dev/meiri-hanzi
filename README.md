@@ -1,0 +1,69 @@
+# Meiri Hanzi 每日汉字
+
+[Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free iPhone app in
+development. Learn one simplified Chinese character per day, starting on
+the Lock Screen.
+
+- The rectangular widget shows a Hanzi, pinyin and two English meanings.
+- Tap to open Today, listen to Mandarin and step through the strokes.
+- History keeps the last 30 calendar days available, including today.
+
+The app and widget use the same local calendar date and a curated set of
+120 characters. Lessons and diagrams ship with the app. Speech uses an
+iOS Mandarin voice. No account or server is required.
+
+![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
+
+## Run on iPhone Simulator
+
+Use macOS, Xcode 16 or newer and an installed iPhone simulator with iOS 17
+or newer. Open `ios/Meiri Hanzi.xcodeproj`, select the **Meiri Hanzi** scheme
+and run it. For a physical device, choose a signing team for both targets.
+
+The checked-in project builds without XcodeGen. Regenerate it with
+`just project` after changing target membership or `ios/project.yml`.
+
+## Development
+
+Install Node.js, Python 3 and the development tools. If your active developer
+directory points at Command Line Tools, set `DEVELOPER_DIR` as shown.
+
+```sh
+brew install just dprint swiftformat git-cliff zizmor trufflehog xcodegen
+uv tool install fmt-md-tables
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+just build
+just test
+```
+
+The test recipe defaults to iPhone 17. Override it with a simulator from
+`xcrun simctl list devices available`.
+
+```sh
+IOS_DESTINATION='platform=iOS Simulator,name=iPhone 16' just test
+```
+
+- `just` lists the recipes. `just fmt` applies dprint and SwiftFormat.
+- `just check` checks formatting, audits workflows and runs simulator tests.
+- `just scan_secrets` scans the checkout with TruffleHog.
+- `just build_site` compiles Tailwind CSS. Commit the updated `site/output.css`.
+- `python3 -m http.server --directory site` serves the interactive preview.
+- `just changelog_preview 0.1.0` previews release notes from Conventional Commits.
+  `just changelog 0.1.0` writes both project and iOS changelogs.
+
+GitHub Actions runs SwiftFormat and simulator tests for iOS changes. The
+website workflow checks CSS and publishes the contents of `site/` to GitHub
+Pages from `main`.
+
+## Character data
+
+The readings and short glosses are a starter selection for editorial review.
+Stroke outlines come from [Make Me a Hanzi][source]. The selected outlines
+remain under the [Arphic Public License][apl]. Use `just strokes` to rebuild
+them and the website samples from the pinned graphics file.
+
+Read the [implementation spec](docs/spec.md) before changing lessons, date
+selection, targets or release settings.
+
+[source]: https://github.com/skishore/makemeahanzi
+[apl]: ios/App/ARPHICPL.TXT

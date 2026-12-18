@@ -1,0 +1,40 @@
+import SwiftUI
+import WidgetKit
+
+extension DailyLesson: TimelineEntry {}
+
+struct Provider: TimelineProvider {
+    func placeholder(in _: Context) -> DailyLesson {
+        DailyLesson(date: .now, lesson: .sample)
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (DailyLesson) -> Void) {
+        completion(Schedule.shared.upcoming(at: .now).first ?? placeholder(in: context))
+    }
+
+    func getTimeline(in _: Context, completion: @escaping (Timeline<DailyLesson>) -> Void) {
+        completion(Timeline(entries: Schedule.shared.upcoming(at: .now), policy: .atEnd))
+    }
+}
+
+@main
+struct DailyWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "DailyHanzi", provider: Provider()) { entry in
+            VStack(alignment: .leading, spacing: 0) {
+                Text(entry.lesson.character).font(.system(size: 23, weight: .bold))
+                Text(entry.lesson.pinyin).font(.system(size: 14))
+                Text(entry.lesson.gloss).font(.system(size: 13)).foregroundStyle(.secondary)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.75)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .containerBackground(.clear, for: .widget)
+            .widgetURL(DailyLesson.homeURL)
+            .accessibilityElement(children: .combine)
+        }
+        .configurationDisplayName("Hanzi of the day")
+        .description("A Chinese character, its pinyin and two meanings.")
+        .supportedFamilies([.accessoryRectangular])
+    }
+}

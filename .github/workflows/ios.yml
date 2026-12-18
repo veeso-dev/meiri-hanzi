@@ -1,0 +1,42 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "tools/**", ".swift-version", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "tools/**", ".swift-version", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  swiftformat:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: brew install swiftformat
+      - run: swiftformat --lint ./ios
+
+  build-test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test on an available iPhone
+        run: |
+          set -eo pipefail
+          device=$(xcrun simctl list devices available -j | jq -er '
+            [.devices | to_entries[] | select(.key | contains("iOS"))
+            | .value[] | select(.name | startswith("iPhone"))] | last.udid')
+          xcodebuild test -project "ios/Meiri Hanzi.xcodeproj" \
+            -scheme "Meiri Hanzi" -destination "platform=iOS Simulator,id=$device" \
+            CODE_SIGNING_ALLOWED=NO | xcbeautify

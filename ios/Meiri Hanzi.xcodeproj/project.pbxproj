@@ -1,0 +1,563 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01214D8586B1031E37161BFC /* StrokeBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0B5A561E01E5E8016C8BEE /* StrokeBook.swift */; };
+		1E6B0E0FAEFF5C855614D26D /* DailyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */; };
+		244D391DD1DBABC899EB108A /* LessonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27CBF07F263E7FF51E806FA8 /* LessonView.swift */; };
+		367E0B9F5FC4C103DFA1FCDC /* DailyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0357501EE042048890D60E /* ScheduleTests.swift */; };
+		3E437DEC0C174029EB700366 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
+		5ED4223A40384201DA2EFE24 /* MeiriHanziApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */; };
+		6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */ = {isa = PBXBuildFile; fileRef = B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */; };
+		76D14163583E9DA6093956EC /* DailyLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */; };
+		7FE8AF6851F3E5F4B338DD20 /* DailyLesson.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */; };
+		C69296F99AEBEDE9479CCDB6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 47616941238EC105DDB273C0 /* Assets.xcassets */; };
+		DAE5562F90934826B3886DE6 /* lessons.json in Resources */ = {isa = PBXBuildFile; fileRef = CE86BF5F85EF06553B8735A9 /* lessons.json */; };
+		F9E951ACF66C0E8C57AC1025 /* strokes.json in Resources */ = {isa = PBXBuildFile; fileRef = A5B68997139570FF324DC367 /* strokes.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0BFC07BC7BDEDF12A40B6345 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 541DF8A785D019A55B1694E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2B53EDAB332B63298C672E4F;
+			remoteInfo = "Meiri Hanzi";
+		};
+		26A2D9099ABD585C57E8D4E6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 541DF8A785D019A55B1694E4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FB2918504898A19C14B8CF81;
+			remoteInfo = DailyWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6C8179B799E4567AC4E25151 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				367E0B9F5FC4C103DFA1FCDC /* DailyWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWidget.swift; sourceTree = "<group>"; };
+		27C3F9E0D5695504459C2823 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		27CBF07F263E7FF51E806FA8 /* LessonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonView.swift; sourceTree = "<group>"; };
+		47616941238EC105DDB273C0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4F0357501EE042048890D60E /* ScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleTests.swift; sourceTree = "<group>"; };
+		5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MeiriHanziTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLesson.swift; sourceTree = "<group>"; };
+		A5B68997139570FF324DC367 /* strokes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = strokes.json; sourceTree = "<group>"; };
+		A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DailyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFC39C77C8D1E0B786BD99C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeiriHanziApp.swift; sourceTree = "<group>"; };
+		B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */ = {isa = PBXFileReference; path = ARPHICPL.TXT; sourceTree = "<group>"; };
+		CA0B5A561E01E5E8016C8BEE /* StrokeBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrokeBook.swift; sourceTree = "<group>"; };
+		CE86BF5F85EF06553B8735A9 /* lessons.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = lessons.json; sourceTree = "<group>"; };
+		DE7E26E807007522C3303CBD /* Meiri Hanzi.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "Meiri Hanzi.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		485F401051516D69302AA4FC /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				1E14DBB0EB00F452E600DB79 /* DailyWidget.swift */,
+				27C3F9E0D5695504459C2823 /* Info.plist */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		579953C93D57F9C6C7AD5818 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */,
+				DE7E26E807007522C3303CBD /* Meiri Hanzi.app */,
+				5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6D5389CC39790DB5019EC989 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				9F5A0408B49CC3B1E2A4B292 /* DailyLesson.swift */,
+				CE86BF5F85EF06553B8735A9 /* lessons.json */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		8FE0068A15BF5E80150F0AE8 = {
+			isa = PBXGroup;
+			children = (
+				F89176357C399625148DC73A /* App */,
+				6D5389CC39790DB5019EC989 /* Shared */,
+				BE879403E55DD19DB3B8FF7F /* Tests */,
+				485F401051516D69302AA4FC /* Widget */,
+				579953C93D57F9C6C7AD5818 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BE879403E55DD19DB3B8FF7F /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				4F0357501EE042048890D60E /* ScheduleTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		F89176357C399625148DC73A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B92443C35372A9FA0672D4BC /* ARPHICPL.TXT */,
+				47616941238EC105DDB273C0 /* Assets.xcassets */,
+				AFC39C77C8D1E0B786BD99C5 /* Info.plist */,
+				27CBF07F263E7FF51E806FA8 /* LessonView.swift */,
+				B5C8F133DF8BC9794BE3803F /* MeiriHanziApp.swift */,
+				CA0B5A561E01E5E8016C8BEE /* StrokeBook.swift */,
+				A5B68997139570FF324DC367 /* strokes.json */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2B53EDAB332B63298C672E4F /* Meiri Hanzi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF2054DAC3359197E1C3C7F3 /* Build configuration list for PBXNativeTarget "Meiri Hanzi" */;
+			buildPhases = (
+				F0911245969B711A8E0D8F27 /* Sources */,
+				7898B63D98CEB487CD2BA17A /* Resources */,
+				6C8179B799E4567AC4E25151 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5C3E54D1CB71764FE530506F /* PBXTargetDependency */,
+			);
+			name = "Meiri Hanzi";
+			packageProductDependencies = (
+			);
+			productName = "Meiri Hanzi";
+			productReference = DE7E26E807007522C3303CBD /* Meiri Hanzi.app */;
+			productType = "com.apple.product-type.application";
+		};
+		2D7DD3F83D9857CE578BAB32 /* MeiriHanziTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7803A85A2196C31512F17F9 /* Build configuration list for PBXNativeTarget "MeiriHanziTests" */;
+			buildPhases = (
+				191D2B50635EAC828E90558F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BAABD3D12DC3E87467672A1A /* PBXTargetDependency */,
+			);
+			name = MeiriHanziTests;
+			packageProductDependencies = (
+			);
+			productName = MeiriHanziTests;
+			productReference = 5698E00A48B88F44FD2F46A6 /* MeiriHanziTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FB2918504898A19C14B8CF81 /* DailyWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 14E6AE43F16B4A483DD3AEB6 /* Build configuration list for PBXNativeTarget "DailyWidget" */;
+			buildPhases = (
+				0AB12611EB7284BB03C6ED78 /* Sources */,
+				9AF38E96FC771819EEBF6EA8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DailyWidget;
+			packageProductDependencies = (
+			);
+			productName = DailyWidget;
+			productReference = A64CF150A6A70BD2A6E8A85F /* DailyWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		541DF8A785D019A55B1694E4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = D2E34D3454899E8C7E231450 /* Build configuration list for PBXProject "Meiri Hanzi" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8FE0068A15BF5E80150F0AE8;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 579953C93D57F9C6C7AD5818 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				2B53EDAB332B63298C672E4F /* Meiri Hanzi */,
+				FB2918504898A19C14B8CF81 /* DailyWidget */,
+				2D7DD3F83D9857CE578BAB32 /* MeiriHanziTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7898B63D98CEB487CD2BA17A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F8C416CE9F0BBE328022513 /* ARPHICPL.TXT in Resources */,
+				C69296F99AEBEDE9479CCDB6 /* Assets.xcassets in Resources */,
+				3E437DEC0C174029EB700366 /* lessons.json in Resources */,
+				F9E951ACF66C0E8C57AC1025 /* strokes.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9AF38E96FC771819EEBF6EA8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAE5562F90934826B3886DE6 /* lessons.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0AB12611EB7284BB03C6ED78 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7FE8AF6851F3E5F4B338DD20 /* DailyLesson.swift in Sources */,
+				1E6B0E0FAEFF5C855614D26D /* DailyWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		191D2B50635EAC828E90558F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37A6DB8B1141E20205C4AEEA /* ScheduleTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0911245969B711A8E0D8F27 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76D14163583E9DA6093956EC /* DailyLesson.swift in Sources */,
+				244D391DD1DBABC899EB108A /* LessonView.swift in Sources */,
+				5ED4223A40384201DA2EFE24 /* MeiriHanziApp.swift in Sources */,
+				01214D8586B1031E37161BFC /* StrokeBook.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5C3E54D1CB71764FE530506F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FB2918504898A19C14B8CF81 /* DailyWidget */;
+			targetProxy = 26A2D9099ABD585C57E8D4E6 /* PBXContainerItemProxy */;
+		};
+		BAABD3D12DC3E87467672A1A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2B53EDAB332B63298C672E4F /* Meiri Hanzi */;
+			targetProxy = 0BFC07BC7BDEDF12A40B6345 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		068AECFDEC82DBBE0E4CF238 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Meiri Hanzi.app/Meiri Hanzi";
+			};
+			name = Debug;
+		};
+		08ABDCCB2D683BD244E291BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		198EA875581F2BE87B6A5CBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1F3A0B2622461CA0F9EF2BE7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		51EACD247212AB57CE2C1D94 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Meiri Hanzi.app/Meiri Hanzi";
+			};
+			name = Release;
+		};
+		58C4B9D2628F6413B03C9D93 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		84C6858744D3BCF15C1A4003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EA66B08D979A2B3BCA6D01AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.veeso.meirihanzi;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		14E6AE43F16B4A483DD3AEB6 /* Build configuration list for PBXNativeTarget "DailyWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				08ABDCCB2D683BD244E291BF /* Debug */,
+				198EA875581F2BE87B6A5CBB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CF2054DAC3359197E1C3C7F3 /* Build configuration list for PBXNativeTarget "Meiri Hanzi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84C6858744D3BCF15C1A4003 /* Debug */,
+				EA66B08D979A2B3BCA6D01AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D2E34D3454899E8C7E231450 /* Build configuration list for PBXProject "Meiri Hanzi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58C4B9D2628F6413B03C9D93 /* Debug */,
+				1F3A0B2622461CA0F9EF2BE7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E7803A85A2196C31512F17F9 /* Build configuration list for PBXNativeTarget "MeiriHanziTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				068AECFDEC82DBBE0E4CF238 /* Debug */,
+				51EACD247212AB57CE2C1D94 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 541DF8A785D019A55B1694E4 /* Project object */;
+}

@@ -1,0 +1,12 @@
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcworkspace/contents.xcworkspacedata
+.build/
+.swiftpm/
+.DS_Store
+.superpowers/
+node_modules/
+
+**/*.xcworkspace/contents.xcworkspacedata

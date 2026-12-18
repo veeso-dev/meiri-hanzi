@@ -1,0 +1,34 @@
+ios_project := "ios/Meiri Hanzi.xcodeproj"
+ios_scheme := "Meiri Hanzi"
+ios_destination := env("IOS_DESTINATION", "platform=iOS Simulator,name=iPhone 17")
+
+# Build for the iOS Simulator.
+[group('build')]
+build_ios args="":
+  xcodebuild -project {{ quote(ios_project) }} -scheme {{ quote(ios_scheme) }} -destination "generic/platform=iOS Simulator" build {{ args }}
+
+# Run Swift Testing on the selected iPhone simulator.
+[group('build')]
+test_ios args="":
+  xcodebuild test -project {{ quote(ios_project) }} -scheme {{ quote(ios_scheme) }} -destination {{ quote(ios_destination) }} {{ args }}
+
+# Regenerate the checked-in Xcode project after target or file changes.
+[group('build')]
+project:
+  xcodegen generate --spec ios/project.yml
+
+# Build the static site CSS.
+[group('build')]
+build_site:
+  npx --yes tailwindcss@3.4.17 -i ./site/input.css -o ./site/output.css --minify
+
+# Refresh the stroke outlines from the pinned upstream file.
+[group('build')]
+strokes:
+  python3 tools/strokes.py
+
+[group('build')]
+build: build_ios
+
+[group('build')]
+test: test_ios
