@@ -1,5 +1,7 @@
 # Meiri Hanzi 每日汉字
 
+![Meiri Hanzi wordmark](site/assets/logotype.png)
+
 [Meiri Hanzi](https://meiri-hanzi.veeso.dev/) is a free iPhone app in
 development. Learn one simplified Chinese character per day, starting on
 the Lock Screen.

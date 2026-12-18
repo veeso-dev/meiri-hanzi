@@ -29,7 +29,7 @@ function play() {
   let step = 0;
   function advance() {
     paths.forEach((path, i) => {
-      path.style.fill = i < step ? "" : i === step ? "#ae3022" : "#ebe6df";
+      path.style.fill = i < step ? "" : i === step ? "var(--red)" : "#ebe6df";
     });
     if (step === paths.length) {
       clearInterval(timer);

@@ -12,7 +12,7 @@ struct MeiriHanziApp: App {
 }
 
 extension Color {
-    static let vermilion = Color(red: 0.75, green: 0.23, blue: 0.16)
+    static let vermilion = Color(red: 222.0 / 255, green: 41.0 / 255, blue: 16.0 / 255)
 }
 
 struct HomeView: View {

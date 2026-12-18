@@ -122,9 +122,12 @@ either condition before shipping.
 - Check VoiceOver order, large text, contrast, reduced motion and smaller
   screens on both lesson routes. Check Mandarin playback in airplane mode
   and with no voice installed. Simulator tests cannot certify these cases.
-- Replace the temporary 日 icons in the asset catalog and `site/assets`
-  when artwork is available. Replace the sample social card as needed.
-  Keep the website marked coming soon until there is a real App Store URL.
+- The supplied sources were `~/Downloads/logo.png` (1024 square) and
+  `~/Downloads/logotype.png` (1024 by 256). Use the copies in `site/assets`
+  for future work. Keep the app icon identical to the square logo. Update
+  the favicon, touch icon and social card when branding changes. The accent
+  color is BiangBiang red, `#de2910`. Keep the website marked coming soon
+  until there is a real App Store URL.
 - Serve [the website][site] from GitHub Pages using Actions. The DNS CNAME
   target is `veeso-dev.github.io`. Keep the Pages domain, `site/CNAME`,
   canonical links, social metadata, structured data and sitemap aligned.
