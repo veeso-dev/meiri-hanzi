@@ -57,7 +57,16 @@ private struct StrokePlayer: View {
         private static let testClockStep = ProcessInfo.processInfo.environment["UITEST_STROKE_CLOCK_STEP"]
             .flatMap(Double.init)
             .flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+        private static let testDisablesReduceMotion = ProcessInfo.processInfo.environment["UITEST_DISABLE_REDUCE_MOTION"] == "1"
     #endif
+
+    /// Apply the same launch override to the initial UIKit value and to live SwiftUI updates.
+    private static func effectiveReduceMotion(_ systemValue: Bool) -> Bool {
+        #if DEBUG
+            if testDisablesReduceMotion { return false }
+        #endif
+        return systemValue
+    }
 
     init(character: String) {
         self.character = character
@@ -65,7 +74,7 @@ private struct StrokePlayer: View {
         _playback = State(initialValue: StrokePlayback(
             strokeCount: strokes.count,
             autoPlay: UserDefaults.standard.bool(forKey: StrokePlayback.autoPlayKey),
-            reduceMotion: UIAccessibility.isReduceMotionEnabled
+            reduceMotion: Self.effectiveReduceMotion(UIAccessibility.isReduceMotionEnabled)
         ))
     }
 
@@ -126,7 +135,7 @@ private struct StrokePlayer: View {
                 }
             }
             #endif
-            .onChange(of: reduceMotion) { _, value in playback.discrete = value }
+            .onChange(of: Self.effectiveReduceMotion(reduceMotion)) { _, value in playback.discrete = value }
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { pause() }
             }

@@ -7,33 +7,33 @@ final class StrokeControlsTests: XCTestCase {
     private static let drawingClockStep = 0.96
     private static let speedClockStep = 1.9
 
+    override func setUp() {
+        super.setUp()
+        continueAfterFailure = false
+    }
+
     @MainActor
     func testTodayStrokeControls() throws {
-        try configureReduceMotion(enabled: false)
         try exerciseControls(fromHistory: false)
     }
 
     @MainActor
     func testHistoryStrokeControls() throws {
-        try configureReduceMotion(enabled: false)
         try exerciseControls(fromHistory: true)
     }
 
     @MainActor
     func testTodayPausesInBackground() throws {
-        try configureReduceMotion(enabled: false)
         try assertBackgroundPauses(fromHistory: false)
     }
 
     @MainActor
     func testHistoryPausesInBackground() throws {
-        try configureReduceMotion(enabled: false)
         try assertBackgroundPauses(fromHistory: true)
     }
 
     @MainActor
     func testSwitchingTabsPausesTheOpenLesson() throws {
-        try configureReduceMotion(enabled: false)
         for fromHistory in [false, true] {
             let tab = fromHistory ? "History" : "Today"
             let otherTab = fromHistory ? "Today" : "History"
@@ -59,37 +59,31 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     func testTodayDrawsFromStartToEnd() throws {
-        try configureReduceMotion(enabled: false)
         try assertReplayInk(fromHistory: false, discrete: false)
     }
 
     @MainActor
     func testHistoryDrawsFromStartToEnd() throws {
-        try configureReduceMotion(enabled: false)
         try assertReplayInk(fromHistory: true, discrete: false)
     }
 
     @MainActor
-    func testTodayHonorsSavedAutoplayAndSpeed() throws {
-        try configureReduceMotion(enabled: false)
+    func testTodayHonorsSavedAutoplayAndSpeed() {
         assertSavedAutoplay(fromHistory: false)
     }
 
     @MainActor
-    func testHistoryHonorsSavedAutoplayAndSpeed() throws {
-        try configureReduceMotion(enabled: false)
+    func testHistoryHonorsSavedAutoplayAndSpeed() {
         assertSavedAutoplay(fromHistory: true)
     }
 
     @MainActor
-    func testTodayHonorsSpeed() throws {
-        try configureReduceMotion(enabled: false)
+    func testTodayHonorsSpeed() {
         assertPlaybackSpeeds(fromHistory: false)
     }
 
     @MainActor
-    func testHistoryHonorsSpeed() throws {
-        try configureReduceMotion(enabled: false)
+    func testHistoryHonorsSpeed() {
         assertPlaybackSpeeds(fromHistory: true)
     }
 
@@ -104,7 +98,6 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func configureReduceMotion(enabled: Bool) throws {
-        continueAfterFailure = false
         let setting = openReduceMotionSetting()
         let original = try XCTUnwrap(setting.value as? String)
         XCTAssertTrue(original == "0" || original == "1")
@@ -142,8 +135,15 @@ final class StrokeControlsTests: XCTestCase {
     }
 
     @MainActor
-    private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil) -> XCUIApplication {
+    private func makeApp(disableReduceMotion: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
+        if disableReduceMotion { app.launchEnvironment["UITEST_DISABLE_REDUCE_MOTION"] = "1" }
+        return app
+    }
+
+    @MainActor
+    private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil, disableReduceMotion: Bool = true) -> XCUIApplication {
+        let app = makeApp(disableReduceMotion: disableReduceMotion)
         if let speed { app.launchArguments += ["-strokeSpeed", speed] }
         if let autoplay { app.launchArguments += ["-strokeAutoPlay", autoplay ? "YES" : "NO"] }
         app.launchEnvironment["UITEST_APPEARANCE"] = appearance
@@ -189,7 +189,7 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func runStrokePreferenceSetup(_ action: String) {
-        let app = XCUIApplication()
+        let app = makeApp()
         app.launchEnvironment["UITEST_STROKE_PREFERENCES"] = action
         app.launch()
         app.terminate()
@@ -237,7 +237,7 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func assertReplayInk(fromHistory: Bool, discrete: Bool) throws {
-        let app = launchLesson(fromHistory: fromHistory, autoplay: discrete, lessonDate: Self.directionalLesson, clockStep: Self.drawingClockStep)
+        let app = launchLesson(fromHistory: fromHistory, autoplay: discrete, lessonDate: Self.directionalLesson, clockStep: Self.drawingClockStep, disableReduceMotion: !discrete)
         defer { app.terminate() }
         let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
         let replay = app.buttons["Replay stroke order"]
