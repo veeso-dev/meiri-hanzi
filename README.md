@@ -7,7 +7,8 @@ development. Learn one simplified Chinese character per day, starting on
 the Lock Screen.
 
 - The rectangular widget shows a Hanzi, pinyin and two English meanings.
-- Tap to open Today, listen to Mandarin and step through the strokes.
+- Tap to open Today, listen to Mandarin and watch each stroke drawn in
+  order.
 - History keeps the last 30 calendar days available, including today.
 
 The app and widget use the same local calendar date and a curated set of
@@ -20,8 +21,8 @@ iOS Mandarin voice. No account or server is required.
 
 The features above describe the starter build. The approved release targets
 1,500 everyday characters, six HSK 2.0 collections, example sentences,
-alternative readings, directional handwriting, a History grid, settings
-and a small Home Screen widget. HSK sourcing still needs verification.
+alternative readings, a History grid, settings and a small Home Screen
+widget. HSK sourcing still needs verification.
 
 Follow the [implementation order](docs/spec.md#implementation-order) for
 the six stages and their linked [GitHub issues][issues].

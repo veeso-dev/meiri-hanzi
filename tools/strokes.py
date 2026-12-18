@@ -25,18 +25,23 @@ def main():
     if len(characters) != len(lessons):
         raise ValueError("Duplicate characters")
     strokes = {}
+    medians = {}
     for line in data.splitlines():
         record = json.loads(line)
         character = record["character"]
         if character in characters and record["strokes"]:
+            if len(record["medians"]) != len(record["strokes"]):
+                raise ValueError(f"Median count mismatch for {character}")
             strokes[character] = record["strokes"]
+            medians[character] = record["medians"]
     missing = characters - strokes.keys()
     if missing:
         raise ValueError(f"Missing stroke data for {missing}")
     resource = {
-        "notice": "2026-12-18 Meiri Hanzi selected lesson characters from Make Me a Hanzi, removed medians and indexed outlines by character. Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable under the Arphic Public License. See ARPHICPL.TXT.",
+        "notice": "2026-12-18 Meiri Hanzi selected lesson characters from Make Me a Hanzi and indexed outlines and medians by character. The website samples omit the medians. Copyright (C) 1999 Arphic Technology Co., Ltd. Redistributable under the Arphic Public License. See ARPHICPL.TXT.",
         "source": SOURCE,
         "strokes": strokes,
+        "medians": medians,
     }
     (IOS / "App/strokes.json").write_text(
         json.dumps(resource, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

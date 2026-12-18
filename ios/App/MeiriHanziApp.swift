@@ -3,6 +3,23 @@ import WidgetKit
 
 @main
 struct MeiriHanziApp: App {
+    #if DEBUG
+        init() {
+            // Set up the app's persistent domain in a separate launch from playback.
+            let defaults = UserDefaults.standard
+            switch ProcessInfo.processInfo.environment["UITEST_STROKE_PREFERENCES"] {
+            case "seed":
+                defaults.set(StrokeSpeed.slow.rawValue, forKey: StrokePlayback.speedKey)
+                defaults.set(true, forKey: StrokePlayback.autoPlayKey)
+            case "clear":
+                defaults.removeObject(forKey: StrokePlayback.speedKey)
+                defaults.removeObject(forKey: StrokePlayback.autoPlayKey)
+            default:
+                break
+            }
+        }
+    #endif
+
     var body: some Scene {
         WindowGroup {
             HomeView()
@@ -17,10 +34,30 @@ extension Color {
 
 struct HomeView: View {
     @Environment(\.scenePhase) private var phase
-    @State private var days = Schedule.shared.recent(at: .now)
+    @State private var days = Schedule.shared.recent(at: Self.lessonTime)
     @State private var showingHistory = false
     @State private var historyPath: [Date] = []
     @State private var showingCredits = false
+
+    private static var lessonTime: Date {
+        #if DEBUG
+            // Let UI tests exercise a known date through both real lesson routes.
+            if let value = ProcessInfo.processInfo.environment["UITEST_LESSON_TIME"], let seconds = Double(value) {
+                return Date(timeIntervalSince1970: seconds)
+            }
+        #endif
+        return .now
+    }
+
+    #if DEBUG
+        private static var testColorScheme: ColorScheme? {
+            switch ProcessInfo.processInfo.environment["UITEST_APPEARANCE"] {
+            case "light": .light
+            case "dark": .dark
+            default: nil
+            }
+        }
+    #endif
 
     var body: some View {
         TabView(selection: $showingHistory) {
@@ -63,6 +100,9 @@ struct HomeView: View {
             .tabItem { Label("History", systemImage: "calendar") }
             .tag(true)
         }
+        #if DEBUG
+        .preferredColorScheme(Self.testColorScheme)
+        #endif
         .sheet(isPresented: $showingCredits) { CreditsView() }
         .onChange(of: phase) { _, value in
             if value == .active { refresh() }
@@ -81,7 +121,7 @@ struct HomeView: View {
     }
 
     private func refresh() {
-        days = Schedule.shared.recent(at: .now)
+        days = Schedule.shared.recent(at: Self.lessonTime)
         if let selected = historyPath.last, !days.contains(where: { $0.date == selected }) {
             historyPath = []
         }

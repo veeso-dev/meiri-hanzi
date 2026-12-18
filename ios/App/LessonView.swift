@@ -47,18 +47,24 @@ struct LessonView: View {
 
 private struct StrokePlayer: View {
     let character: String
-    let paths: [Path]
-    @State private var step: Int
-    @State private var playing = false
+    let strokes: [StrokeBook.Stroke]
+    @State private var playback: StrokePlayback
+    @AppStorage(StrokePlayback.speedKey) private var speed = StrokeSpeed.normal
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
 
     init(character: String) {
         self.character = character
-        paths = StrokeBook.shared?.paths(for: character) ?? []
-        _step = State(initialValue: paths.count)
+        strokes = StrokeBook.shared?.strokes(for: character) ?? []
+        _playback = State(initialValue: StrokePlayback(
+            strokeCount: strokes.count,
+            autoPlay: UserDefaults.standard.bool(forKey: StrokePlayback.autoPlayKey),
+            reduceMotion: UIAccessibility.isReduceMotionEnabled
+        ))
     }
 
     var body: some View {
-        if paths.isEmpty {
+        if strokes.isEmpty {
             Text(character).font(.system(size: 144))
             Text("Stroke order unavailable")
         } else {
@@ -71,10 +77,16 @@ private struct StrokePlayer: View {
                         grid.addLine(to: CGPoint(x: 1024 - x, y: 1024 - y))
                     }
                     context.stroke(grid, with: .color(.secondary.opacity(0.4)), style: StrokeStyle(lineWidth: 3, dash: [16, 16]))
-                    for (index, path) in paths.enumerated() {
-                        let ink: Color = index >= step ? .secondary.opacity(0.14) :
-                            (index == step - 1 && step < paths.count ? .vermilion : .primary)
-                        context.fill(path, with: .color(ink))
+                    let faint = Color.secondary.opacity(0.14)
+                    for (index, stroke) in strokes.enumerated() {
+                        if index < playback.shown {
+                            context.fill(stroke.outline, with: .color(index == playback.highlighted ? .vermilion : .primary))
+                        } else if index == playback.shown, playback.visibleProgress > 0 {
+                            context.fill(stroke.outline, with: .color(faint))
+                            context.fill(stroke.revealedInk(at: playback.visibleProgress), with: .color(.vermilion))
+                        } else {
+                            context.fill(stroke.outline, with: .color(faint))
+                        }
                     }
                 }
                 .aspectRatio(1, contentMode: .fit)
@@ -82,37 +94,55 @@ private struct StrokePlayer: View {
                 .background(Color(uiColor: .systemBackground))
                 .overlay(Rectangle().stroke(.secondary.opacity(0.3)))
                 .accessibilityLabel(Text(character))
-                Text("Stroke \(step) of \(paths.count)").font(.subheadline.monospacedDigit())
+                .accessibilityIdentifier("strokeCanvas")
+                Text("Stroke \(playback.currentStroke) of \(strokes.count)").font(.subheadline.monospacedDigit())
                 HStack(spacing: 30) {
                     Button("Previous stroke", systemImage: "backward.end.fill") {
-                        playing = false
-                        step -= 1
-                    }.disabled(step <= 1)
-                    Button(playing ? "Pause" : "Play stroke order", systemImage: playing ? "pause.fill" : "play.fill") {
-                        if step == paths.count { step = 1 }
-                        playing.toggle()
+                        playback.stepBackward()
+                    }.disabled(!playback.canStepBackward)
+                    Button(playTitle, systemImage: playIcon) {
+                        playback.togglePlay()
                     }
                     .foregroundStyle(.white)
                     .background(Color.vermilion, in: Circle())
                     Button("Next stroke", systemImage: "forward.end.fill") {
-                        playing = false
-                        step += 1
-                    }.disabled(step == paths.count)
+                        playback.stepForward()
+                    }.disabled(playback.isComplete)
                 }
                 .labelStyle(.iconOnly)
                 .buttonStyle(StrokeButtonStyle())
             }
-            .task(id: playing) {
-                guard playing else { return }
-                while step < paths.count {
-                    do { try await Task.sleep(for: .milliseconds(650)) }
-                    catch { return }
-                    step += 1
-                }
-                playing = false
+            .onChange(of: reduceMotion) { _, value in playback.discrete = value }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { pause() }
             }
-            .onDisappear { playing = false }
+            .task(id: playback.playing && scenePhase == .active) {
+                guard playback.playing, scenePhase == .active else { return }
+                let clock = ContinuousClock()
+                var last = clock.now
+                while playback.playing {
+                    do { try await Task.sleep(for: .milliseconds(16)) }
+                    catch { return }
+                    guard !Task.isCancelled else { return }
+                    let now = clock.now
+                    playback.advance(by: (now - last) / .seconds(1), speed: speed)
+                    last = now
+                }
+            }
+            .onDisappear { pause() }
         }
+    }
+
+    private func pause() {
+        if playback.playing { playback.togglePlay() }
+    }
+
+    private var playTitle: LocalizedStringKey {
+        playback.playing ? "Pause" : playback.isComplete ? "Replay stroke order" : "Play stroke order"
+    }
+
+    private var playIcon: String {
+        playback.playing ? "pause.fill" : playback.isComplete ? "arrow.counterclockwise" : "play.fill"
     }
 }
 

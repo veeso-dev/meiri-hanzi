@@ -14,7 +14,7 @@ out of this release.
 ## Current build and release target
 
 The starter build ships 120 characters, one reading with two English
-meanings per character, whole-stroke playback, a History list and a
+meanings per character, directional stroke playback, a History list and a
 rectangular Lock Screen widget. Today and History share the lesson view.
 The site already uses the supplied artwork and has an interactive preview.
 
@@ -235,9 +235,9 @@ with PRC stroke order. The [upstream terms][terms] separate two datasets.
    three entries for the website. When separating catalog and schedules,
    keep stable sample identifiers and matching fallback text.
 2. Run `just strokes`. The current importer verifies SHA-256 against a
-   pinned revision before selecting characters and dropping medians.
-   Update it to keep medians for [#2][2]. For offline regeneration run
-   `python3 tools/strokes.py /path/to/graphics.txt`.
+   pinned revision before selecting characters. It keeps the medians for the
+   app and leaves them out of the website samples. For offline regeneration
+   run `python3 tools/strokes.py /path/to/graphics.txt`.
 3. If the selection or transform changes, update the dated notice in
    `tools/strokes.py`. Check the revision, hash, license and command set
    when upgrading upstream. Commit the generated resources.
