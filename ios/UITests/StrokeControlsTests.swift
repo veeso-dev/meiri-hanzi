@@ -1,6 +1,12 @@
 import XCTest
 
 final class StrokeControlsTests: XCTestCase {
+    // The starter schedule assigns 行 to April 22 and 想 to January 1, 2026.
+    private static let directionalLesson = DateComponents(year: 2026, month: 4, day: 22, hour: 12)
+    private static let autoplayLesson = DateComponents(year: 2026, month: 1, day: 1, hour: 12)
+    private static let drawingClockStep = 0.96
+    private static let speedClockStep = 1.9
+
     @MainActor
     func testTodayStrokeControls() throws {
         try configureReduceMotion(enabled: false)
@@ -31,7 +37,7 @@ final class StrokeControlsTests: XCTestCase {
         for fromHistory in [false, true] {
             let tab = fromHistory ? "History" : "Today"
             let otherTab = fromHistory ? "Today" : "History"
-            let app = launchLesson(fromHistory: fromHistory, fixedLesson: true)
+            let app = launchLesson(fromHistory: fromHistory, lessonDate: Self.directionalLesson)
             let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
             let complete = canvas.screenshot().pngRepresentation
 
@@ -78,13 +84,13 @@ final class StrokeControlsTests: XCTestCase {
     @MainActor
     func testTodayHonorsSpeed() throws {
         try configureReduceMotion(enabled: false)
-        try assertPlaybackSpeeds(fromHistory: false)
+        assertPlaybackSpeeds(fromHistory: false)
     }
 
     @MainActor
     func testHistoryHonorsSpeed() throws {
         try configureReduceMotion(enabled: false)
-        try assertPlaybackSpeeds(fromHistory: true)
+        assertPlaybackSpeeds(fromHistory: true)
     }
 
     @MainActor
@@ -136,16 +142,17 @@ final class StrokeControlsTests: XCTestCase {
     }
 
     @MainActor
-    private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, fixedLesson: Bool = false, appearance: String? = nil) -> XCUIApplication {
+    private func launchLesson(fromHistory: Bool, speed: String? = "slow", autoplay: Bool? = false, lessonDate: DateComponents? = nil, appearance: String? = nil, clockStep: Double? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         if let speed { app.launchArguments += ["-strokeSpeed", speed] }
         if let autoplay { app.launchArguments += ["-strokeAutoPlay", autoplay ? "YES" : "NO"] }
         app.launchEnvironment["UITEST_APPEARANCE"] = appearance
-        if fixedLesson {
-            // The starter schedule assigns 行 to April 22; History opens yesterday.
-            let date = Calendar(identifier: .gregorian).date(from: DateComponents(
-                year: 2026, month: 4, day: fromHistory ? 23 : 22, hour: 12
-            ))!
+        app.launchEnvironment["UITEST_STROKE_CLOCK_STEP"] = clockStep.map { String($0) }
+        if let lessonDate {
+            let calendar = Calendar(identifier: .gregorian)
+            let lesson = calendar.date(from: lessonDate)!
+            // History opens yesterday's lesson.
+            let date = calendar.date(byAdding: .day, value: fromHistory ? 1 : 0, to: lesson)!
             app.launchEnvironment["UITEST_LESSON_TIME"] = String(date.timeIntervalSince1970)
         }
         app.launch()
@@ -165,16 +172,19 @@ final class StrokeControlsTests: XCTestCase {
         }
         runStrokePreferenceSetup("seed")
 
-        let app = launchLesson(fromHistory: fromHistory, speed: nil, autoplay: nil, fixedLesson: true)
+        // Use the real clock and the longer 想 lesson so observing Pause does
+        // not require catching a particular stroke during launch or navigation.
+        let app = launchLesson(fromHistory: fromHistory, speed: nil, autoplay: nil, lessonDate: Self.autoplayLesson)
         XCTAssertTrue(app.buttons["Pause"].exists, "Saved autoplay should start the lesson without a tap")
-        // Time the end of 行 from a visible playback milestone, not from app launch or navigation.
-        let secondStroke = app.staticTexts["Stroke 2 of 6"]
-        let advanced = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == YES"), object: secondStroke)
-        XCTAssertEqual(XCTWaiter.wait(for: [advanced], timeout: 4), .completed, "Autoplay should reach stroke 2 without tapping Play")
-        let replay = app.buttons["Replay stroke order"]
-        // During stroke 2, Slow has 4.8–6 seconds left; Normal has at most 4.
-        XCTAssertFalse(replay.waitForExistence(timeout: 4.4), "Saved Slow should outlast Normal during autoplay")
-        XCTAssertTrue(replay.waitForExistence(timeout: 3), "Autoplay should finish")
+        XCTAssertTrue(app.buttons["Replay stroke order"].waitForExistence(timeout: 25), "Autoplay should finish without a tap")
+        XCTAssertEqual(strokeCounter(in: app).label, "Stroke 13 of 13")
+        app.terminate()
+
+        let timed = launchLesson(fromHistory: fromHistory, speed: nil, autoplay: nil, lessonDate: Self.directionalLesson, clockStep: Self.speedClockStep)
+        XCTAssertTrue(timed.buttons["Pause"].exists)
+        advanceClock(in: timed)
+        XCTAssertEqual(strokeCounter(in: timed).label, "Stroke 2 of 6", "Saved autoplay should use Slow, not Normal or Fast")
+        timed.terminate()
     }
 
     @MainActor
@@ -186,31 +196,27 @@ final class StrokeControlsTests: XCTestCase {
     }
 
     @MainActor
-    private func assertPlaybackSpeeds(fromHistory: Bool) throws {
+    private func assertPlaybackSpeeds(fromHistory: Bool) {
         // Saved preference tests remove both keys in teardown. Omit the
         // process-local launch arguments here to exercise first launch.
-        let firstLaunch = try replayDuration(fromHistory: fromHistory, speed: nil)
-        let normal = try replayDuration(fromHistory: fromHistory, speed: "normal")
-        let slow = try replayDuration(fromHistory: fromHistory, speed: "slow")
-        let fast = try replayDuration(fromHistory: fromHistory, speed: "fast")
-        XCTAssertEqual(firstLaunch, normal, accuracy: 0.15, "An unset speed should replay at Normal seconds per stroke")
-        XCTAssertGreaterThan(slow, normal + 0.15, "Seconds per stroke: slow \(slow), normal \(normal)")
-        XCTAssertGreaterThan(normal, fast + 0.15, "Seconds per stroke: fast \(fast), normal \(normal)")
+        assertReplayProgress(fromHistory: fromHistory, speed: nil, expectedStroke: 3)
+        assertReplayProgress(fromHistory: fromHistory, speed: "normal", expectedStroke: 3)
+        assertReplayProgress(fromHistory: fromHistory, speed: "slow", expectedStroke: 2)
+        assertReplayProgress(fromHistory: fromHistory, speed: "fast", expectedStroke: 4)
     }
 
     @MainActor
-    private func replayDuration(fromHistory: Bool, speed: String?) throws -> Double {
-        let app = launchLesson(fromHistory: fromHistory, speed: speed, autoplay: speed == nil ? nil : false, fixedLesson: true)
+    private func assertReplayProgress(fromHistory: Bool, speed: String?, expectedStroke: Int) {
+        let app = launchLesson(fromHistory: fromHistory, speed: speed, autoplay: speed == nil ? nil : false, lessonDate: Self.directionalLesson, clockStep: Self.speedClockStep)
+        defer { app.terminate() }
         let replay = app.buttons["Replay stroke order"]
-        XCTAssertTrue(replay.exists, "The lesson should open fully drawn, without autoplay")
+        XCTAssertTrue(replay.waitForExistence(timeout: 5), "The lesson should open fully drawn, without autoplay")
         XCTAssertFalse(app.buttons["Pause"].exists)
-        let total = try strokeCount(in: app)
-        XCTAssertEqual(strokeCounter(in: app).label, "Stroke \(total) of \(total)")
-        let start = ContinuousClock.now
+        XCTAssertEqual(strokeCounter(in: app).label, "Stroke 6 of 6")
         replay.tap()
         XCTAssertTrue(app.buttons["Pause"].exists)
-        XCTAssertTrue(replay.waitForExistence(timeout: Double(total) * 1.5 + 2))
-        return (ContinuousClock.now - start) / .seconds(total)
+        advanceClock(in: app)
+        XCTAssertEqual(strokeCounter(in: app).label, "Stroke \(expectedStroke) of 6", "Progress after 1.9 seconds at \(speed ?? "the default speed")")
     }
 
     @MainActor
@@ -231,13 +237,13 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func assertReplayInk(fromHistory: Bool, discrete: Bool) throws {
-        let app = launchLesson(fromHistory: fromHistory, autoplay: discrete, fixedLesson: !discrete)
+        let app = launchLesson(fromHistory: fromHistory, autoplay: discrete, lessonDate: Self.directionalLesson, clockStep: Self.drawingClockStep)
         defer { app.terminate() }
         let canvas = app.descendants(matching: .any)["strokeCanvas"].firstMatch
         let replay = app.buttons["Replay stroke order"]
         XCTAssertTrue(replay.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Pause"].exists)
-        if !discrete { XCTAssertEqual(canvas.label, "行") }
+        XCTAssertEqual(canvas.label, "行")
 
         // Use the raw reference, not the reveal code, to locate the first
         // stroke's entry and tip on either route.
@@ -253,51 +259,45 @@ final class StrokeControlsTests: XCTestCase {
         XCTAssertTrue(try isInk(pixel(in: before, at: end), against: background))
 
         replay.tap()
-        let deadline = ContinuousClock.now + .seconds(discrete ? 3 : 5)
-        var sawGuides = false
-        var sawStartOnly = false
-        var sawEndOnly = false
-        var sawEnd = false
-        var sawSecondBeforeThird = false
-        var sawThirdAfterSecond = false
-        while ContinuousClock.now < deadline {
+        func frame() throws -> CGImage {
             let image = try canvasImage(in: rect, screenWidth: screenWidth)
-            if !discrete {
-                // This point is outside every outline of 行, away from the grid.
-                XCTAssertFalse(try isRed(pixel(in: image, at: [45, 700])), "Active ink must not spill outside the stroke")
-            }
-            if !sawEnd {
-                let entry = try pixel(in: image, at: start), tip = try pixel(in: image, at: end)
-                let entryIsGuide = isGuide(entry, against: background)
-                let tipIsGuide = isGuide(tip, against: background)
-                if entryIsGuide, tipIsGuide { sawGuides = true }
-                if isRed(entry), tipIsGuide { sawStartOnly = true }
-                if entryIsGuide, isRed(tip) { sawEndOnly = true }
-                sawEnd = isRed(entry) && isRed(tip) || isInk(entry, against: background) && isInk(tip, against: background)
-            }
-            if discrete {
-                if sawEnd { break }
-            } else {
-                // These points lie inside only the second and third outlines of 行.
-                let second = try pixel(in: image, at: [324, 514])
-                let third = try pixel(in: image, at: [285, 352])
-                if isRed(second), isGuide(third, against: background) { sawSecondBeforeThird = true }
-                if isRed(third) {
-                    sawThirdAfterSecond = sawSecondBeforeThird && isInk(second, against: background)
-                    break
-                }
-            }
+            // This point is outside every outline of 行, away from the grid.
+            XCTAssertFalse(try isRed(pixel(in: image, at: [45, 700])), "Active ink must not spill outside the stroke")
+            return image
         }
-        XCTAssertFalse(sawEndOnly, "The tip should never paint before the entry")
+        let guides = try frame()
+        XCTAssertTrue(try isGuide(pixel(in: guides, at: start), against: background))
+        XCTAssertTrue(try isGuide(pixel(in: guides, at: end), against: background))
+
+        // These ticks put the Slow pen at 80%, 60% and 40% of strokes 1, 2 and 3.
+        advanceClock(in: app)
+        let first = try frame()
+        XCTAssertTrue(try isGuide(pixel(in: first, at: end), against: background), "The tip must not paint before the entry")
         if discrete {
-            XCTAssertTrue(sawGuides, "Manual Reduce Motion replay should start with faint guides")
-            XCTAssertFalse(sawStartOnly, "Reduce Motion should paint a whole stroke in one step")
+            XCTAssertTrue(try isGuide(pixel(in: first, at: start), against: background), "Reduce Motion must not partially paint a stroke")
         } else {
-            XCTAssertTrue(sawStartOnly, "The first stroke should paint its entry red while the tip is still faint")
-            XCTAssertTrue(sawSecondBeforeThird, "Stroke 2 should turn red while stroke 3 is still a guide")
-            XCTAssertTrue(sawThirdAfterSecond, "Stroke 3 should turn red after stroke 2 finishes")
+            XCTAssertTrue(try isRed(pixel(in: first, at: start)), "Stroke 1 should paint its entry red while its tip is still faint")
         }
-        XCTAssertTrue(sawEnd, "The first stroke should later paint its tip as well")
+
+        advanceClock(in: app)
+        let second = try frame()
+        if discrete {
+            XCTAssertTrue(try isRed(pixel(in: second, at: start)), "The whole first stroke should appear in one step")
+            XCTAssertTrue(try isRed(pixel(in: second, at: end)), "The tip must paint at the same step as the entry")
+            return
+        }
+        XCTAssertTrue(try isInk(pixel(in: second, at: start), against: background))
+        XCTAssertTrue(try isInk(pixel(in: second, at: end), against: background), "Stroke 1 should later paint its tip as well")
+        // These points lie inside only the second and third outlines of 行.
+        let secondPoint: [Double] = [324, 514]
+        let thirdPoint: [Double] = [285, 352]
+        XCTAssertTrue(try isRed(pixel(in: second, at: secondPoint)), "Stroke 2 should turn red")
+        XCTAssertTrue(try isGuide(pixel(in: second, at: thirdPoint), against: background), "Stroke 3 must remain a guide during stroke 2")
+
+        advanceClock(in: app)
+        let third = try frame()
+        XCTAssertTrue(try isInk(pixel(in: third, at: secondPoint), against: background), "Stroke 2 must be finished during stroke 3")
+        XCTAssertTrue(try isRed(pixel(in: third, at: thirdPoint)), "Stroke 3 should turn red after stroke 2 finishes")
     }
 
     @MainActor
@@ -331,7 +331,7 @@ final class StrokeControlsTests: XCTestCase {
     @MainActor
     private func exerciseControls(fromHistory: Bool) throws {
         for appearance in ["light", "dark"] {
-            let app = launchLesson(fromHistory: fromHistory, fixedLesson: true, appearance: appearance)
+            let app = launchLesson(fromHistory: fromHistory, lessonDate: Self.directionalLesson, appearance: appearance, clockStep: Self.drawingClockStep)
             defer { app.terminate() }
             try exerciseControls(in: app, dark: appearance == "dark")
         }
@@ -383,55 +383,38 @@ final class StrokeControlsTests: XCTestCase {
 
     @MainActor
     private func assertResumeKeepsPartialStroke(in app: XCUIApplication, canvas: XCUIElement, background: UInt8, total: Int) throws {
-        let rect = canvas.frame
-        let screenWidth = app.frame.width
         let resume = app.buttons["Play stroke order"]
         let counter = strokeCounter(in: app)
         // After stepping forward once, use Previous to reset to the first guide.
         app.buttons["Previous stroke"].tap()
         XCTAssertEqual(counter.label, "Stroke 0 of \(total)")
-        // Play and Pause share the same location. Resolve it before playback so
-        // there is no accessibility query between the sampled frame and the tap.
-        let playControl = resume.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).screenPoint
-        let origin = app.coordinate(withNormalizedOffset: .zero)
-        let button = origin.withOffset(CGVector(dx: playControl.x - origin.screenPoint.x, dy: playControl.y - origin.screenPoint.y))
-        // Both points are inside the first outline of 行. The prefix point is
-        // well past the entry so a restarted stroke cannot reach it immediately.
+        // Both points are inside the first outline of 行.
         let prefix: [Double] = [241, 620]
         let tip: [Double] = [156, 553]
-        let began = ContinuousClock.now
-        button.tap()
-        var sawPartial = false
-        while ContinuousClock.now < began + .milliseconds(1100) {
-            let frame = try canvasImage(in: rect, screenWidth: screenWidth)
-            if try isRed(pixel(in: frame, at: prefix)), try isGuide(pixel(in: frame, at: tip), against: background) {
-                sawPartial = true
-                button.tap()
-                break
-            }
-        }
-        XCTAssertTrue(sawPartial, "Pause must be exercised midway through the first stroke")
-        XCTAssertTrue(resume.waitForExistence(timeout: 3))
+        resume.tap()
+        advanceClock(in: app)
+        let partial = canvas.screenshot()
+        app.buttons["Pause"].tap()
+        XCTAssertTrue(resume.exists)
         let pausedCounter = "Stroke 1 of \(total)"
         XCTAssertEqual(counter.label, pausedCounter)
         let paused = canvas.screenshot()
+        XCTAssertEqual(paused.pngRepresentation, partial.pngRepresentation, "Pause should hold the exact partial stroke")
         let pausedFrame = try XCTUnwrap(paused.image.cgImage)
         XCTAssertTrue(try isRed(pixel(in: pausedFrame, at: prefix)), "Pause must hold a painted prefix")
         XCTAssertTrue(try isGuide(pixel(in: pausedFrame, at: tip), against: background), "Pause must leave the tip unpainted")
-        let advances = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", pausedCounter), object: counter)
-        XCTAssertEqual(XCTWaiter.wait(for: [advances], timeout: 1.4), .timedOut)
+        advanceClock(in: app)
+        advanceClock(in: app)
+        XCTAssertEqual(counter.label, pausedCounter)
         XCTAssertEqual(canvas.screenshot().pngRepresentation, paused.pngRepresentation)
 
-        button.tap()
-        let deadline = ContinuousClock.now + .seconds(2)
-        while ContinuousClock.now < deadline {
-            let frame = try canvasImage(in: rect, screenWidth: screenWidth)
-            let prefixInk = try pixel(in: frame, at: prefix)
-            XCTAssertTrue(isRed(prefixInk) || isInk(prefixInk, against: background), "Resume must preserve the already painted prefix")
-            let tipInk = try pixel(in: frame, at: tip)
-            if isRed(tipInk) || isInk(tipInk, against: background) { return }
-        }
-        XCTFail("Resume must extend the painted prefix to the tip")
+        resume.tap()
+        XCTAssertTrue(app.buttons["Pause"].exists)
+        XCTAssertEqual(canvas.screenshot().pngRepresentation, paused.pngRepresentation, "Resume must preserve the already painted prefix")
+        advanceClock(in: app)
+        let resumed = try XCTUnwrap(canvas.screenshot().image.cgImage)
+        XCTAssertTrue(try isInk(pixel(in: resumed, at: prefix), against: background))
+        XCTAssertTrue(try isInk(pixel(in: resumed, at: tip), against: background), "Resume must extend the painted prefix to the tip in the remaining time")
     }
 
     @MainActor
@@ -443,22 +426,13 @@ final class StrokeControlsTests: XCTestCase {
         // These points are inside the first outline of 行, near its entry and tip.
         let entry: [Double] = [334, 817]
         let tip: [Double] = [156, 553]
-        let began = ContinuousClock.now
         start.tap()
-        var sawPartialStroke = false
-        while ContinuousClock.now < began + .milliseconds(950) {
-            let frame = try canvasImage(in: rect, screenWidth: screenWidth)
-            if try isRed(pixel(in: frame, at: entry)), try isGuide(pixel(in: frame, at: tip), against: background) {
-                sawPartialStroke = true
-                break
-            }
-        }
-        XCTAssertTrue(sawPartialStroke, "\(button) must be exercised with the first stroke partially painted")
+        advanceClock(in: app)
+        let frame = try canvasImage(in: rect, screenWidth: screenWidth)
+        XCTAssertTrue(try isRed(pixel(in: frame, at: entry)), "The first stroke must be partially painted")
+        XCTAssertTrue(try isGuide(pixel(in: frame, at: tip), against: background), "The first stroke must not have finished")
         button.tap()
 
-        // At Slow, the first stroke cannot finish in less than 1.2 seconds.
-        // Time both taps to make sure it did not finish between the frame and the step.
-        XCTAssertLessThan(ContinuousClock.now - began, .milliseconds(1200), "The step must land within the first stroke")
         XCTAssertTrue(app.buttons["Play stroke order"].exists, "\(button) must pause live playback without a separate Pause tap")
         XCTAssertEqual(strokeCounter(in: app).label, "Stroke \(forward ? 1 : 0) of \(total)")
         let held = canvas.screenshot()
@@ -467,8 +441,14 @@ final class StrokeControlsTests: XCTestCase {
             let ink = try pixel(in: boundary, at: point)
             XCTAssertTrue(forward ? isRed(ink) : isGuide(ink, against: background), "Stepping should snap to a whole stroke or its guide")
         }
-        Thread.sleep(forTimeInterval: 1.3)
+        advanceClock(in: app)
+        advanceClock(in: app)
         XCTAssertEqual(canvas.screenshot().pngRepresentation, held.pngRepresentation, "The drawing should hold at the step boundary")
+    }
+
+    @MainActor
+    private func advanceClock(in app: XCUIApplication) {
+        app.buttons["strokeTestTick"].tap()
     }
 
     private typealias Pixel = (red: UInt8, green: UInt8, blue: UInt8)

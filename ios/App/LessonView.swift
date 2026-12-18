@@ -53,6 +53,12 @@ private struct StrokePlayer: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
 
+    #if DEBUG
+        private static let testClockStep = ProcessInfo.processInfo.environment["UITEST_STROKE_CLOCK_STEP"]
+            .flatMap(Double.init)
+            .flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
+    #endif
+
     init(character: String) {
         self.character = character
         strokes = StrokeBook.shared?.strokes(for: character) ?? []
@@ -112,12 +118,24 @@ private struct StrokePlayer: View {
                 .labelStyle(.iconOnly)
                 .buttonStyle(StrokeButtonStyle())
             }
+            #if DEBUG
+            .toolbar {
+                if let seconds = Self.testClockStep {
+                    Button("Advance test clock") { advance(by: seconds) }
+                        .accessibilityIdentifier("strokeTestTick")
+                }
+            }
+            #endif
             .onChange(of: reduceMotion) { _, value in playback.discrete = value }
             .onChange(of: scenePhase) { _, phase in
                 if phase != .active { pause() }
             }
             .task(id: playback.playing && scenePhase == .active) {
                 guard playback.playing, scenePhase == .active else { return }
+                #if DEBUG
+                    // Opt-in UI tests drive the same playback model without a wall-clock race.
+                    if Self.testClockStep != nil { return }
+                #endif
                 let clock = ContinuousClock()
                 var last = clock.now
                 while playback.playing {
@@ -125,12 +143,16 @@ private struct StrokePlayer: View {
                     catch { return }
                     guard !Task.isCancelled else { return }
                     let now = clock.now
-                    playback.advance(by: (now - last) / .seconds(1), speed: speed)
+                    advance(by: (now - last) / .seconds(1))
                     last = now
                 }
             }
             .onDisappear { pause() }
         }
+    }
+
+    private func advance(by seconds: Double) {
+        playback.advance(by: seconds, speed: speed)
     }
 
     private func pause() {
