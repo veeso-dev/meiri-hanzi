@@ -31,7 +31,7 @@ struct HomeView: View {
                         .navigationTitle("Meiri Hanzi")
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            Button("Data credits", systemImage: "info.circle") { showingCredits = true }
+                            Button("Licenses", systemImage: "info.circle") { showingCredits = true }
                         }
                 }
             }
@@ -95,8 +95,13 @@ struct CreditsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    Text("Meiri Hanzi source code is licensed under the Elastic License 2.0. Bundled content keeps its own terms.")
+                    Link("Elastic License 2.0", destination: URL(string: "https://github.com/veeso-dev/meiri-hanzi/blob/main/LICENSE")!)
+                    Link("Third-party notices", destination: URL(string: "https://github.com/veeso-dev/meiri-hanzi/blob/main/NOTICE.md")!)
+                    Divider()
                     Link("Make Me a Hanzi", destination: URL(string: "https://github.com/skishore/makemeahanzi")!)
                     Text(StrokeBook.shared?.notice ?? "Stroke data unavailable.")
+                    Text("The App Store license terms do not apply to the stroke data. You may copy, modify and redistribute it under the Arphic Public License.")
                     if let url = Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT"),
                        let license = try? String(contentsOf: url, encoding: .utf8)
                     {
@@ -108,7 +113,7 @@ struct CreditsView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Data credits")
+            .navigationTitle("Licenses")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Done") { dismiss() } }
         }

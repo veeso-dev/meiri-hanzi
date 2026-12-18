@@ -211,11 +211,12 @@ Respect Reduce Motion and avoid relying on color alone.
 
 ## Licensing
 
-Elastic License 2.0 is the selected license for application source.
-[Issue #16][16] tracks adding the license and defining its scope.
-Keep external content under its own terms. Record sources, modifications
-and reuse rights for HSK data, readings, examples, recordings and graphics.
-Review distribution terms before shipping, including the App Store.
+Application source is licensed under the [Elastic License 2.0][license].
+External content keeps its own terms. [NOTICE.md][notice] records the
+source, modifications and reuse rights of every bundled item. Add HSK data,
+readings, examples, recordings and graphics there before bundling them.
+The app's Licenses sheet and the website footer link to both files.
+Follow the notice's App Store precautions for every release.
 
 [Make Me a Hanzi][source] provides simplified and traditional characters
 with PRC stroke order. The [upstream terms][terms] separate two datasets.
@@ -276,6 +277,8 @@ either condition before shipping.
 [source]: https://github.com/skishore/makemeahanzi
 [terms]: https://github.com/skishore/makemeahanzi/blob/master/COPYING
 [apl]: ../ios/App/ARPHICPL.TXT
+[license]: ../LICENSE
+[notice]: ../NOTICE.md
 [outlines]: ../ios/App/strokes.json
 [samples]: ../site/assets/samples.json
 [site]: https://meiri-hanzi.veeso.dev/
