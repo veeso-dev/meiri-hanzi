@@ -3,143 +3,297 @@
 ## Goal and scope
 
 Give an iPhone user one useful simplified Chinese character each day with
-minimal effort. The app is free. The first release is English-language,
-with Mandarin readings and speech. All lesson content must work offline
-with an installed Mandarin voice. Keep the widget readable at a glance.
+minimal effort. The first release is free, English-language and iPhone-only
+on iOS 17 or later. Lessons, writing diagrams and installed Mandarin voices
+work offline. Keep the widget readable at a glance.
 
-The current checkout is a working starter build. Read the
-[open issues][issues] for follow-up work. Each session should pick one
-outcome, check the existing behavior and record any change to the decisions
-below alongside its tests.
+Leave accounts, cloud sync, installation seeds, streaks, push notifications,
+quizzes, spaced repetition, runtime AI generation, ads and subscriptions
+out of this release.
+
+## Current build and release target
+
+The starter build ships 120 characters, one reading with two English
+meanings per character, whole-stroke playback, a History list and a
+rectangular Lock Screen widget. Today and History share the lesson view.
+The site already uses the supplied artwork and has an interactive preview.
+
+The sections below describe the approved release. Track progress in the
+[GitHub issues][issues]. A linked issue describes work to verify or complete.
+Check the code and issue status before starting a session.
+
+## Implementation order
+
+1. **Data.** Start with [#7, lesson format and checks][7]. Review the
+   starter set in [#1][1]. Source [1,500 everyday characters][8] and
+   [HSK 2.0 collections][9] in parallel with [license review][16].
+   Implement [versioned schedules][3] before replacing the starter order.
+2. **Learning.** Prepare [words and examples][10] in reviewable batches.
+   Use [#1][1] for language review as each batch lands. Develop
+   [per-reading speech][11] and [directional strokes][2] against a small
+   representative set while the rest of the content is prepared.
+3. **Interface.** Build [the shared lesson design][12] against the lesson
+   format. Connect [History and swiping][13] to the schedule. Add
+   [Settings and shared preferences][14] for collection and playback.
+4. **Widgets.** Use the shared selection in the [Lock Screen widget][4]
+   and [small Home Screen widget][15]. Both depend on [#3][3] and [#14][14].
+5. **Quality.** Check [accessibility][5] across the new screens. Use a
+   signed test build from [#6][6] for [physical device checks][17].
+6. **Release.** Finish [#6, TestFlight and App Store materials][6] after
+   the content review, rights checks and device checks. Update the website
+   once the listing is public.
+
+## Collections
+
+Everyday Chinese is the default for new and existing installations.
+Select 1,500 useful, common simplified characters, giving about four years
+before repetition. Record the source, selection criteria and review status.
+Keep spelling, readings and examples in one catalog shared across collections.
+
+Offer six optional HSK 2.0 levels. Include characters introduced at the
+chosen level only. For a vocabulary-based source, document how simplified
+words are split into characters, then assign each character to its earliest
+attested level. Deduplicate across levels. Overlap with Everyday Chinese
+is intentional. Include lessons for HSK characters outside the default set.
+
+[HSK sourcing][9] is unresolved. Verify the edition, mapping method and
+redistribution terms before bundling the data. Make Me a Hanzi supplies
+no HSK field. Keep unavailable levels out of the picker during development.
+Do not infer levels from frequency or silently switch exam editions.
+
+## Lesson data
+
+Use a stable character identifier independent of collection position.
+Each lesson has one primary reading and any useful alternatives. Each
+reading carries tone-marked pinyin, one or two short English meanings and
+an optional audio override. For example, 行 can show xíng for “go” or
+“okay” and háng for “row” or “profession”. Avoid padding a single clear
+meaning with a synonym, as in “winter” and “wintertime”.
+
+Include common words and one short, natural example sentence per character.
+Each example has simplified Chinese, tone-marked pinyin and an English
+translation. Teach the intended reading in context. For 想, examples could
+include 想法 (xiǎngfa, idea) and 我想去中国。 (Wǒ xiǎng qù Zhōngguó.
+I want to go to China.)
+
+Keep a lightweight primary reading and gloss for widgets. Keep full
+examples, stroke diagrams and any audio assets in the app. Expect the
+starter schema and its exact counts in tests to change during [#7][7].
+Test migration from the current data. Validate unique characters, complete
+references, readings, gloss counts, stroke coverage and example fields.
+Review all batches for natural language, tone accuracy and pronunciation.
+Track corrections by character. Keep the website samples in sync.
 
 ## Daily selection
 
 Use the local Gregorian calendar even when the device displays a different
-calendar. Compute the signed number of calendar days since January 1, 2026
-in that time zone. Use positive modulo by the lesson count to index the
-ordered array in `ios/Shared/lessons.json`. Day zero is 想. This works
-before the epoch and across daylight saving changes.
+calendar. Everyone on the same local date with the same collection and
+schedule version sees the same Hanzi. Include today and the previous 29
+dates from first launch. Store preferences only. History is calculated
+from calendar dates and does not track which lessons the user opened.
 
-Everyone with the same deck version and local date gets the same character.
-There is no installation seed, account, streak or stored browsing history.
-History is a rolling window of 30 dates from today through 29 days ago.
-The first launch already has 30 entries. The initial cycle lasts 120 days.
+The current schedule uses the ordered array in `ios/Shared/lessons.json`
+with January 1, 2026 as day zero (想). Preserve this order as the initial
+Everyday Chinese schedule when moving to the expanded catalog.
 
-The order and length of this file are part of the schedule. Correct
-wording in place. Before expanding or reordering the deck, define a
-cutover date and preserve the previous schedule for dates before it.
-Test an update with an archive spanning that date. A simple append changes
-the divisor and can silently rewrite previous days.
+For each collection, bundle a fixed shuffled order of unique character
+identifiers and an effective local date per schedule version. Review the
+order for runs of similar characters. For each requested date choose the
+latest applicable version, count signed calendar days from its start and
+use positive modulo by that version's length. Use the earliest version
+for dates before its start so a new collection has a full archive.
+Never derive the index from elapsed seconds or shuffle on the device.
 
-## Screens and widget
+A content correction can update wording in place. A membership or order
+change gets a new schedule with a future start date. Keep the previous
+order and its lessons available for past dates. Test an archive spanning
+the cutover. Simply appending to the indexed array changes its divisor.
 
-### Today and History
+Switching collections intentionally recalculates Today and all 30 dates
+immediately. Returning to the original collection restores its assignments.
+Test switching, relaunch, cycle boundaries, dates before the epoch,
+daylight saving transitions, travel and agreement between both widgets
+and the app.
 
-- `ios/App/MeiriHanziApp.swift` owns the two tabs and navigation state.
-  Refresh when active and on significant time changes. Drop a selected
-  date only when it leaves the window.
-- Today and a tapped History row both use `ios/App/LessonView.swift`.
-  Verify the date, complete character, pinyin, two glosses, Mandarin
-  audio and identical writing controls on both routes.
-- Start with the completed outline. Play starts over at stroke one or
-  resumes a paused step. Previous and Next pause playback. The completed
-  character has no highlighted stroke. Stop speech and playback on exit.
-- Text to speech uses the selected character with a zh-CN system voice.
-  A missing voice should lead to a useful explanation. A single isolated
-  character can have multiple readings. Compare the spoken sound to the
-  selected reading on device before accepting each lesson.
-- The information button shows data credits, license text and an export
-  of the outlines with their license.
+## Today and lesson design
 
-### Lock Screen
+`ios/App/MeiriHanziApp.swift` owns the Today and History tabs. Refresh on
+activation and significant time changes. Drop a selected date when it
+leaves the window. Both tabs use `ios/App/LessonView.swift`.
 
-- `ios/Widget/DailyWidget.swift` supports WidgetKit's accessory rectangular
-  family below the clock. Stack the bold character, regular pinyin and
-  secondary English glosses. The system controls tint and contrast.
-- Bundle `ios/Shared` in both targets. Keep the diagrams in the app target.
-  The widget supplies today and seven future local midnights. Request a
-  new timeline at the end. WidgetKit controls the actual refresh time.
-- Tapping the widget opens `meirihanzi://today`. Dismiss credits and
-  reset History navigation. Verify cold launch and an already open app.
-- A simulator smoke test can use the following command after installation.
+Lead with the date, complete character on a practice grid, primary pinyin,
+speech and meanings. Include the stroke count and writing controls.
+Separate alternative readings and their meanings. Show common words
+and the example sentence further down. Stop playback when leaving a
+lesson or moving to a different character.
+
+Use warm ivory in light mode, near-black in dark mode and BiangBiang red
+`#de2910` for accents. Use serif headings and pinyin, generous spacing,
+subtle practice grids and restrained ink landscape details where useful.
+Evaluate BiangBiangUI for compatible components before adding a dependency.
+Keep the native SwiftUI layout usable at large text sizes.
+
+### Pronunciation
+
+Use iOS text to speech with a Mandarin zh-CN voice. Each reading gets a
+separate play control. Compare the sound with its pinyin on iPhone.
+For misread characters, use a verified pronunciation override or a
+licensed bundled recording. Stop any previous utterance first. Explain
+how to obtain a missing voice. Check pronunciation in airplane mode.
+
+### Stroke animation
+
+Start with the complete character unless automatic playback is enabled.
+Retain upstream stroke medians as well as outlines. In SwiftUI Canvas,
+reveal each outline along its median from start to finish, clipped to
+that stroke. Use red for the active stroke, dark ink for completed strokes
+in light mode, contrasting ink in dark mode and faint guides for future
+strokes. Finish without a highlighted stroke. Avoid a web view.
+
+Play, pause, resume, replay and step in either direction. Pause holds the
+current drawing position. Manual steps pause playback at a stroke boundary.
+Honor the selected speed on both routes. Reduce Motion takes precedence
+over automatic playback and uses discrete steps.
+
+## History
+
+Show a five-column grid at normal text sizes, newest first, grouped under
+month and year headings. Each cell shows the Hanzi and day of month.
+Hide pinyin and glosses until the learner opens the lesson. Highlight today
+in red with an additional accessible marker. Adapt the grid for larger text.
+
+Tapping a cell opens the shared lesson. Swipe between adjacent dates
+within the 30-day window, including across month boundaries. Stop at
+the ends. Reset speech and writing state on each change. Keep back
+navigation and accessible controls available.
+
+## Settings
+
+Open a sheet from the top right of Today. Keep the two existing tabs.
+
+- Collection defaults to Everyday Chinese. Offer HSK 2.0 levels 1 through 6.
+- Stroke speed defaults to Normal. Automatic playback defaults to off.
+- Appearance defaults to System and also offers Light and Dark.
+- Include About, data sources, licenses and privacy. Preserve access to
+  the stroke data export with its license.
+
+Persist the collection in a shared App Group available to the signed
+app and widget extension. Register the group and configure both targets.
+Use the default collection for missing or obsolete preferences. Refresh
+Today and History immediately and ask WidgetKit to reload both timelines
+after a collection change. Persist playback and appearance across launches.
+
+## Widgets
+
+- `ios/Widget/DailyWidget.swift` currently supports the rectangular
+  accessory below the clock. Stack the bold character, regular primary
+  pinyin and secondary English meanings. Respect the system tint.
+  Check the longest text against light and dark wallpapers.
+- Add a small Home Screen widget using the same primary lesson information.
+  Both families use the shared selection and calendar logic in `ios/Shared`.
+- Supply today and seven future local midnights. Request a new timeline at
+  the end. WidgetKit controls the actual refresh time.
+- Both widgets open `meirihanzi://today`. Dismiss sheets and reset History
+  navigation. Verify cold launch and an already open app. Smoke test the
+  route after installing on a booted simulator.
 
 ```sh
 xcrun simctl openurl booted meirihanzi://today
 ```
 
-## Data and distribution
+## Accessibility
 
-[Make Me a Hanzi][source] has over 9,000 simplified and traditional
-characters with PRC stroke order. Its dictionary can have missing definitions
-or readings. The documented records lack HSK levels. This version uses a
-curated list of everyday characters instead of assigning speculative levels.
-An HSK option would require a separately sourced and licensed mapping,
-a named exam version and a decision about history after a level change.
+Check VoiceOver reading order, Mandarin character pronunciation, dates,
+current stroke announcements, contrast and large text on small iPhones.
+Check Settings, both lesson routes and both widgets. Keep controls
+reachable and offer a way to move between dates without swiping.
+Respect Reduce Motion and avoid relying on color alone.
 
-The [upstream terms][terms] separate two datasets.
+## Licensing
 
-- `dictionary.txt` is LGPL-3.0-or-later. We do not import it. The readings
-  and glosses in the app are independently written. Review the license and
-  distribution requirements again before using that dictionary.
+Elastic License 2.0 is the selected license for application source.
+[Issue #16][16] tracks adding the license and defining its scope.
+Keep external content under its own terms. Record sources, modifications
+and reuse rights for HSK data, readings, examples, recordings and graphics.
+Review distribution terms before shipping, including the App Store.
+
+[Make Me a Hanzi][source] provides simplified and traditional characters
+with PRC stroke order. The [upstream terms][terms] separate two datasets.
+
+- `dictionary.txt` is LGPL-3.0-or-later. The starter readings and meanings
+  are independently written. Review terms before importing any dictionary.
 - `graphics.txt` comes from Arphic fonts. Preserve the unmodified
-  [Arphic Public License][apl] in the app and website. Keep the modified
-  outlines freely available under that license, with a prominent dated
+  [Arphic Public License][apl] in the app and website. Keep modified
+  outlines freely available under that license with a prominent dated
   description in each modified file. Retain the public downloads for
-  [app outlines][outlines] and [web samples][samples]. Review any store
-  terms that could restrict redistribution before submitting a release.
+  [app outlines][outlines] and [web samples][samples].
 
 ### Regeneration
 
-1. Edit the UTF-8 lesson array. Each entry has one unique character,
-   tone-marked pinyin and exactly two short English glosses for that reading.
-   Keep the first three web examples and their fallback text consistent.
-2. Run `just strokes`. The importer checks SHA-256 against a fixed upstream
-   revision before selecting matching characters, dropping medians and
-   writing bundled JSON. For an offline rebuild, pass the local upstream
-   file to `python3 tools/strokes.py /path/to/graphics.txt`.
+1. Edit the UTF-8 lesson catalog. The current importer reads the first
+   three entries for the website. When separating catalog and schedules,
+   keep stable sample identifiers and matching fallback text.
+2. Run `just strokes`. The current importer verifies SHA-256 against a
+   pinned revision before selecting characters and dropping medians.
+   Update it to keep medians for [#2][2]. For offline regeneration run
+   `python3 tools/strokes.py /path/to/graphics.txt`.
 3. If the selection or transform changes, update the dated notice in
-   `tools/strokes.py`. When upgrading upstream, verify the revision, hash,
-   license and command set again. Commit the generated resources.
-4. Run `just check`. The tests cover the schedule, time zones, completeness
-   and path parsing. Compare one simple and one complex character visually
+   `tools/strokes.py`. Check the revision, hash, license and command set
+   when upgrading upstream. Commit the generated resources.
+4. Run `just check`. Compare one simple and one complex character visually
    with the source. Check the site's interactive demo.
 
 `StrokeBook.swift` parses absolute M, L, Q, C and Z commands. Coordinates
 use a 1024-unit square. Convert each source point to (x, 900 − y) before
 scaling. Render each stroke in source order. A bad outline must fall back
-to readable text. Missing lesson data falls back to 想. The tests must catch
+to readable text. Missing lesson data falls back to 想. Tests must catch
 either condition before shipping.
 
-## Development and release
+## Release checks
 
-- See the [README](../README.md) for tooling. Use the existing Xcode project
-  and shared scheme. Edit `ios/project.yml` for target settings and run
-  `just project` with XcodeGen 2.49.1. Commit the generated project and
-  property lists. The minimum target is iOS 17 on iPhone.
-- Verify device signing for `dev.veeso.meirihanzi` and its `.widget`
-  extension. Check the widget on real Lock Screens, including long glosses,
-  dark and light wallpapers, time-zone changes and the next day.
-- Check VoiceOver order, large text, contrast, reduced motion and smaller
-  screens on both lesson routes. Check Mandarin playback in airplane mode
-  and with no voice installed. Simulator tests cannot certify these cases.
+- See the [README](../README.md) for tooling. Edit `ios/project.yml` for
+  target settings and run `just project` with XcodeGen 2.49.1. Commit
+  the generated project and property lists.
+- Verify device signing for `dev.veeso.meirihanzi`, the `.widget` extension
+  and their shared App Group. Test a signed build on an iPhone, including
+  next-day refresh, time zone changes, collection changes, offline use,
+  missing voices, both widget galleries and upgrades. Record the device,
+  system version and results. Simulator tests cannot certify these cases.
 - The supplied sources were `~/Downloads/logo.png` (1024 square) and
-  `~/Downloads/logotype.png` (1024 by 256). Use the copies in `site/assets`
-  for future work. Keep the app icon identical to the square logo. Update
-  the favicon, touch icon and social card when branding changes. The accent
-  color is BiangBiang red, `#de2910`. Keep the website marked coming soon
-  until there is a real App Store URL.
-- Serve [the website][site] from GitHub Pages using Actions. The DNS CNAME
-  target is `veeso-dev.github.io`. Keep the Pages domain, `site/CNAME`,
+  `~/Downloads/logotype.png` (1024 by 256). Use the copies in `site/assets`.
+  Keep the icon identical to the square logo. Update favicon, touch icon
+  and social card when branding changes.
+- Prepare TestFlight, screenshots and a free App Store listing. Check the
+  privacy statement and content rights. Keep store submission and public
+  release separate from development. Publish the store link only when live.
+- Serve [the website][site] from GitHub Pages using Actions. The intended
+  DNS target is `veeso-dev.github.io`. Keep the Pages domain, `site/CNAME`,
   canonical links, social metadata, structured data and sitemap aligned.
-  Verify HTTPS and both pages after publishing.
-- Update the privacy statement if data handling changes. Check attribution
-  and distribution rights before release. No app source license has been
-  chosen. A free download does not set the code license.
+  Keep the hero at least `100vh` tall. Verify HTTPS and both pages.
+  Update the README and website counts, widget descriptions and preview
+  as the shipped capabilities change.
 
-[issues]: https://github.com/veeso-dev/meiri-hanzi/issues
 [source]: https://github.com/skishore/makemeahanzi
 [terms]: https://github.com/skishore/makemeahanzi/blob/master/COPYING
 [apl]: ../ios/App/ARPHICPL.TXT
 [outlines]: ../ios/App/strokes.json
 [samples]: ../site/assets/samples.json
 [site]: https://meiri-hanzi.veeso.dev/
+[issues]: https://github.com/veeso-dev/meiri-hanzi/issues
+[1]: https://github.com/veeso-dev/meiri-hanzi/issues/1
+[2]: https://github.com/veeso-dev/meiri-hanzi/issues/2
+[3]: https://github.com/veeso-dev/meiri-hanzi/issues/3
+[4]: https://github.com/veeso-dev/meiri-hanzi/issues/4
+[5]: https://github.com/veeso-dev/meiri-hanzi/issues/5
+[6]: https://github.com/veeso-dev/meiri-hanzi/issues/6
+[7]: https://github.com/veeso-dev/meiri-hanzi/issues/7
+[8]: https://github.com/veeso-dev/meiri-hanzi/issues/8
+[9]: https://github.com/veeso-dev/meiri-hanzi/issues/9
+[10]: https://github.com/veeso-dev/meiri-hanzi/issues/10
+[11]: https://github.com/veeso-dev/meiri-hanzi/issues/11
+[12]: https://github.com/veeso-dev/meiri-hanzi/issues/12
+[13]: https://github.com/veeso-dev/meiri-hanzi/issues/13
+[14]: https://github.com/veeso-dev/meiri-hanzi/issues/14
+[15]: https://github.com/veeso-dev/meiri-hanzi/issues/15
+[16]: https://github.com/veeso-dev/meiri-hanzi/issues/16
+[17]: https://github.com/veeso-dev/meiri-hanzi/issues/17

@@ -16,6 +16,16 @@ iOS Mandarin voice. No account or server is required.
 
 ![Meiri Hanzi website with an interactive sample lesson](site/assets/preview.jpg)
 
+## Release plan
+
+The features above describe the starter build. The approved release targets
+1,500 everyday characters, six HSK 2.0 collections, example sentences,
+alternative readings, directional handwriting, a History grid, settings
+and a small Home Screen widget. HSK sourcing still needs verification.
+
+Follow the [implementation order](docs/spec.md#implementation-order) for
+the six stages and their linked [GitHub issues][issues].
+
 ## Run on iPhone Simulator
 
 Use macOS, Xcode 16 or newer and an installed iPhone simulator with iOS 17
@@ -69,3 +79,4 @@ selection, targets or release settings.
 
 [source]: https://github.com/skishore/makemeahanzi
 [apl]: ios/App/ARPHICPL.TXT
+[issues]: https://github.com/veeso-dev/meiri-hanzi/issues
