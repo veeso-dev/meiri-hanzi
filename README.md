@@ -20,9 +20,13 @@ iOS Mandarin voice. No account or server is required.
 ## Release plan
 
 The features above describe the starter build. The approved release targets
-1,500 everyday characters, six HSK 2.0 collections, example sentences,
-alternative readings, a History grid, settings and a small Home Screen
-widget. HSK sourcing still needs verification.
+3,000 everyday characters, six HSK 2.0 collections, alternative readings,
+a History grid, settings and a small Home Screen widget. HSK sourcing
+still needs verification.
+
+Each lesson will show [Common words](docs/spec.md#common-words) and an
+example sentence. For 学, learners will see words such as 学习 (xuéxí,
+to study), 学生 (xuésheng, student) and 学校 (xuéxiào, school).
 
 Follow the [implementation order](docs/spec.md#implementation-order) for
 the six stages and their linked [GitHub issues][issues].
