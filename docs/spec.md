@@ -25,7 +25,7 @@ Check the code and issue status before starting a session.
 ## Implementation order
 
 1. **Data.** Start with [#7, lesson format and checks][7]. Review the
-   starter set in [#1][1]. Source [1,500 everyday characters][8] and
+   starter set in [#1][1]. Source [3,000 everyday characters][8] and
    [HSK 2.0 collections][9] in parallel with [license review][16].
    Implement [versioned schedules][3] before replacing the starter order.
 2. **Learning.** Prepare [words and examples][10] in reviewable batches.
@@ -46,9 +46,11 @@ Check the code and issue status before starting a session.
 ## Collections
 
 Everyday Chinese is the default for new and existing installations.
-Select 1,500 useful, common simplified characters, giving about four years
-before repetition. Record the source, selection criteria and review status.
-Keep spelling, readings and examples in one catalog shared across collections.
+Select 3,000 common simplified characters, giving just over eight years
+before repetition. Document the frequency source, selection criteria and
+review status. Check each character for useful word examples as part of
+[#8][8]. Keep spelling, readings, common words and sentences in one
+catalog shared across collections.
 
 Offer six optional HSK 2.0 levels. Include characters introduced at the
 chosen level only. For a vocabulary-based source, document how simplified
@@ -70,17 +72,28 @@ an optional audio override. For example, 行 can show xíng for “go” or
 “okay” and háng for “row” or “profession”. Avoid padding a single clear
 meaning with a synonym, as in “winter” and “wintertime”.
 
-Include common words and one short, natural example sentence per character.
-Each example has simplified Chinese, tone-marked pinyin and an English
-translation. Teach the intended reading in context. For 想, examples could
-include 想法 (xiǎngfa, idea) and 我想去中国。 (Wǒ xiǎng qù Zhōngguó.
-I want to go to China.)
+Give each character a short, ordered list of [common words](#common-words)
+that contain it. Store the simplified spelling, tone-marked pinyin for
+the whole word and a short English meaning for each entry.
 
-Keep a lightweight primary reading and gloss for widgets. Keep full
-examples, stroke diagrams and any audio assets in the app. Expect the
+Use a pinned [CC-CEDICT release][cedict] to find candidate words during
+content preparation. The [dictionary format][cedict-format] has no usage
+ranking. Use word frequency and editorial review to select everyday words
+that illustrate a reading taught in the lesson. Convert numbered tones
+to marks, leaving neutral syllables unmarked, as in 学生 (xuésheng).
+Review the English meaning in context before bundling each batch.
+
+Include one short, natural example sentence per character with simplified
+Chinese, tone-marked pinyin and an English translation. For example, the
+lesson for 想 could pair 想法 (xiǎngfa, idea) with 我想去中国。
+(Wǒ xiǎng qù Zhōngguó. I want to go to China.)
+
+Keep a lightweight primary reading and gloss for widgets. Bundle words,
+sentences, stroke diagrams and any audio assets in the app. Expect the
 starter schema and its exact counts in tests to change during [#7][7].
 Test migration from the current data. Validate unique characters, complete
-references, readings, gloss counts, stroke coverage and example fields.
+references, readings, gloss counts, stroke coverage and sentence fields.
+Flag incomplete word entries and words missing the lesson character.
 Review all batches for natural language, tone accuracy and pronunciation.
 Track corrections by character. Keep the website samples in sync.
 
@@ -123,15 +136,36 @@ leaves the window. Both tabs use `ios/App/LessonView.swift`.
 
 Lead with the date, complete character on a practice grid, primary pinyin,
 speech and meanings. Include the stroke count and writing controls.
-Separate alternative readings and their meanings. Show common words
-and the example sentence further down. Stop playback when leaving a
-lesson or moving to a different character.
+Separate alternative readings and their meanings. Stop playback when
+leaving a lesson or moving to a different character.
 
 Use warm ivory in light mode, near-black in dark mode and BiangBiang red
 `#de2910` for accents. Use serif headings and pinyin, generous spacing,
 subtle practice grids and restrained ink landscape details where useful.
 Evaluate BiangBiangUI for compatible components before adding a dependency.
 Keep the native SwiftUI layout usable at large text sizes.
+
+### Common words
+
+In both Today and History, show **Common words** after the readings and
+meanings, before the example sentence. List the words in lesson order.
+Show each Chinese word on its own line with its pinyin and English
+meaning together underneath. Allow the text to wrap at larger sizes.
+
+The lesson for 学 (xué, to study or to learn) illustrates the layout.
+
+```text
+Common words
+
+学习
+xuéxí  to study
+
+学生
+xuésheng  student
+
+学校
+xuéxiào  school
+```
 
 ### Pronunciation
 
@@ -205,8 +239,10 @@ xcrun simctl openurl booted meirihanzi://today
 
 Check VoiceOver reading order, Mandarin character pronunciation, dates,
 current stroke announcements, contrast and large text on small iPhones.
-Check Settings, both lesson routes and both widgets. Keep controls
-reachable and offer a way to move between dates without swiping.
+Check that VoiceOver reads each common word, its pinyin and its meaning
+together before moving to the next word. Cover Settings, both lesson
+routes and both widgets. Keep controls reachable and offer a way to
+move between dates without swiping.
 Respect Reduce Motion and avoid relying on color alone.
 
 ## Licensing
@@ -217,6 +253,12 @@ source, modifications and reuse rights of every bundled item. Add HSK data,
 readings, examples, recordings and graphics there before bundling them.
 The app's Licenses sheet and the website footer link to both files.
 Follow the notice's App Store precautions for every release.
+
+Before bundling words in [#10][10], record the [CC-CEDICT][cedict]
+release, attribution and changes in the notice. Link to [CC BY-SA 4.0][cc]
+and share adapted dictionary data under that license. Keep its terms
+distinct from the app license. Check App Store distribution for additional
+restrictions and verify reuse rights for any frequency data.
 
 [Make Me a Hanzi][source] provides simplified and traditional characters
 with PRC stroke order. The [upstream terms][terms] separate two datasets.
@@ -274,6 +316,9 @@ either condition before shipping.
   Update the README and website counts, widget descriptions and preview
   as the shipped capabilities change.
 
+[cedict]: https://www.mdbg.net/chinese/dictionary?page=cedict
+[cedict-format]: https://cc-cedict.org/wiki/syntax_v2
+[cc]: https://creativecommons.org/licenses/by-sa/4.0/
 [source]: https://github.com/skishore/makemeahanzi
 [terms]: https://github.com/skishore/makemeahanzi/blob/master/COPYING
 [apl]: ../ios/App/ARPHICPL.TXT
