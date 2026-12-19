@@ -89,13 +89,14 @@ lesson for 想 could pair 想法 (xiǎngfa, idea) with 我想去中国。
 (Wǒ xiǎng qù Zhōngguó. I want to go to China.)
 
 Keep a lightweight primary reading and gloss for widgets. Bundle words,
-sentences, stroke diagrams and any audio assets in the app. Expect the
-starter schema and its exact counts in tests to change during [#7][7].
-Test migration from the current data. Validate unique characters, complete
-references, readings, gloss counts, stroke coverage and sentence fields.
-Flag incomplete word entries and words missing the lesson character.
-Review all batches for natural language, tone accuracy and pronunciation.
-Track corrections by character. Keep the website samples in sync.
+sentences, stroke diagrams and any audio assets in the app.
+`ios/Shared/lessons.json` stores this format, and the simulator tests run
+the content checks below. Test migration from the current data. Validate
+unique characters, complete references, readings, gloss counts, stroke
+coverage and sentence fields. Flag incomplete word entries and words
+missing the lesson character. Review all batches for natural language,
+tone accuracy and pronunciation. Track corrections by character. Keep the
+website samples in sync.
 
 ## Daily selection
 
