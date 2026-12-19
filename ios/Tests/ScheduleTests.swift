@@ -9,21 +9,16 @@ struct ScheduleTests {
     @Test func completeDeck() throws {
         let lessons = schedule.lessons
         #expect(lessons.count == 120)
-        #expect(Set(lessons.map(\.character)).count == lessons.count)
         let book = try #require(StrokeBook.shared)
         #expect(Set(book.strokes.keys) == Set(lessons.map(\.character)))
         #expect(Set(book.medians.keys) == Set(lessons.map(\.character)))
-        for lesson in lessons {
-            #expect(lesson.character.count == 1)
-            #expect(!lesson.pinyin.isEmpty)
-            #expect(lesson.meanings.count == 2)
-            #expect(lesson.meanings.allSatisfy { !$0.isEmpty })
-            let strokes = book.strokes(for: lesson.character)
-            #expect(!strokes.isEmpty)
-            #expect(strokes.count == book.strokes[lesson.character]?.count)
-        }
+        #expect(LessonCheck.problems(in: lessons, strokes: book) == [])
         #expect(book.strokes(for: "想").count == 13)
         #expect(Bundle.main.url(forResource: "ARPHICPL", withExtension: "TXT") != nil)
+    }
+
+    @Test func starterOrderIsPreserved() {
+        #expect(schedule.lessons.map(\.character).joined() == "想山写月走茶明心雨看家水吃天书爱早风笑人学花口火听年高梦木问白友上星坐鱼大路读夜金开南字小飞云好气说门红春手买安生光回新日进马晚海找忙长文下声东饭来冷力草知点黄出牛正北带秋才狗立真衣空给快车见名雪西做黑村足美到外热地动低鸟行城男道女远本玩冬")
     }
 
     @Test func archiveAndRollover() throws {

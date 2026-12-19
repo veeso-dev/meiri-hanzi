@@ -79,6 +79,12 @@ Stroke outlines come from [Make Me a Hanzi][source]. The selected outlines
 remain under the [Arphic Public License][apl]. Use `just strokes` to rebuild
 them and the website samples from the pinned graphics file.
 
+Each entry in `ios/Shared/lessons.json` lists its readings, primary first,
+each with tone-marked pinyin and one or two English meanings. It also holds
+an ordered `words` list and an optional `sentence`, each with `chinese`,
+`pinyin` and `english`. `just test` flags duplicate characters, missing or
+incomplete readings, words, sentences and broken stroke data.
+
 Read the [implementation spec](docs/spec.md) before changing lessons, date
 selection, targets or release settings.
 

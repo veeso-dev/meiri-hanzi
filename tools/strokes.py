@@ -50,7 +50,15 @@ def main():
     demo = {
         "notice": resource["notice"],
         "source": SOURCE,
-        "samples": [dict(item, strokes=strokes[item["character"]]) for item in lessons[:3]],
+        "samples": [
+            {
+                "character": item["character"],
+                "pinyin": item["readings"][0]["pinyin"],
+                "meanings": item["readings"][0]["meanings"],
+                "strokes": strokes[item["character"]],
+            }
+            for item in lessons[:3]
+        ],
     }
     assets = IOS.parent / "site/assets"
     (assets / "samples.json").write_text(
